@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta para Esther · 80 veranos juntos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <style>
+    :root {
+      --page: #FFFFFF;
+      --band: #F5F5F7;
+      --ink: #1D1D1F;
+      --ink-soft: #5E5E63;
+      --ink-muted: #86868B;
+      --hairline: rgba(29, 29, 31, 0.09);
+      --rose: #D989A8;
+      --rose-deep: #9C4E6D;
+      --rose-soft: #FDF2F6;
+      --rose-border: rgba(217, 137, 168, 0.28);
+      --sky: #7AB4E6;
+      --sky-deep: #346B9E;
+      --sky-soft: #EFF6FD;
+      --sky-border: rgba(122, 180, 230, 0.30);
+      --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(122, 180, 230, 0.14), transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(217, 137, 168, 0.14), transparent 46%),
+        #F5F5F7;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Barra superior solo visible en pantalla */
+    .toolbar {
+      width: min(100%, 620px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      box-shadow: 0 4px 18px rgba(29, 29, 31, 0.05);
+    }
+
+    .toolbar__field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .toolbar__label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .toolbar__input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: var(--page);
+      font: 400 0.84rem/1 var(--font-mono);
+      color: var(--ink);
+    }
+
+    .toolbar__input:focus {
+      outline: 2px solid var(--sky);
+      outline-offset: 1px;
+    }
+
+    .toolbar__hint {
+      width: 100%;
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 980px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font: 600 0.84rem/1 var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-print:hover {
+      background: #000000;
+      transform: translateY(-1px);
+    }
+
+    /* Tarjeta / Carta imprimible (proporción A5 elegante) */
+    .card {
+      position: relative;
+      width: min(100%, 560px);
+      background: var(--page);
+      border: 1px solid var(--hairline);
+      border-radius: 28px;
+      padding: clamp(28px, 6vw, 48px) clamp(24px, 6vw, 46px);
+      box-shadow: 0 20px 54px rgba(29, 29, 31, 0.08), 0 2px 6px rgba(29, 29, 31, 0.04);
+      overflow: hidden;
+    }
+
+    .card__accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--sky), var(--rose));
+    }
+
+    .card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 980px;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    .card__tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card__title {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .card__body {
+      margin: 0 0 26px;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+
+    .card__body p {
+      margin: 0 0 13px;
+    }
+
+    .card__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card__body[contenteditable="true"]:focus {
+      outline: 1.5px dashed var(--sky);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    /* Bloque QR */
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 20px 20px;
+      border-radius: 22px;
+      border: 1px solid var(--hairline);
+      background: var(--band);
+      text-align: center;
+    }
+
+    .qr-frame {
+      padding: 12px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 6px 20px rgba(29, 29, 31, 0.06);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 176px;
+      height: 176px;
+      object-fit: contain;
+    }
+
+    .qr-caption {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .qr-url {
+      margin: -6px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--sky-deep);
+      word-break: break-all;
+    }
+
+    .pass-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 7px 14px;
+      border-radius: 980px;
+      border: 1px solid var(--sky-border);
+      background: var(--sky-soft);
+      color: var(--sky-deep);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .pass-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .card__footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .sign {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .sign strong {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .motto {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        padding: 0;
+        min-height: auto;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .card {
+        width: 100%;
+        max-width: none;
+        border: 1px solid rgba(29, 29, 31, 0.14);
+        border-radius: 18px;
+        box-shadow: none;
+        padding: 12mm 11mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .qr-frame img {
+        width: 44mm;
+        height: 44mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="toolbar no-print" aria-label="Opciones antes de imprimir">
+    <div class="toolbar__field">
+      <label class="toolbar__label" for="pass-input">Contraseña impresa (opcional — solo en tu navegador, nunca se guarda)</label>
+      <input id="pass-input" class="toolbar__input" type="text" autocomplete="off" spellcheck="false" placeholder="Déjalo vacío para escribirla a mano">
+    </div>
+    <button id="print-btn" class="btn-print" type="button">Imprimir / Guardar PDF</button>
+    <p class="toolbar__hint">Puedes hacer clic directamente sobre el texto de la carta para editar cualquier frase antes de imprimir.</p>
+  </aside>
+
+  <article class="card" aria-label="Carta de Navidad para Esther">
+    <div class="card__accent" aria-hidden="true"></div>
+
+    <header class="card__top">
+      <span class="pill">2ª Navidad juntos</span>
+      <span class="card__tag">25 · 12 · 2026</span>
+    </header>
+
+    <h1 class="card__title" contenteditable="true">Para ti, Esther</h1>
+
+    <div class="card__body" contenteditable="true">
+      <p>He querido guardar en un mismo sitio todos los viajes que llevamos juntos hasta ahora — desde Peñíscola y Salou hasta Roma, Nápoles, París, Suances, Asturias y Tenerife — para que no se nos olvide ningún detalle.</p>
+      <p>La mejor parte es que las historias y las frases de cada sitio las vamos a escribir juntos, y podremos ir añadiendo cada nuevo viaje que hagamos a partir de hoy.</p>
+      <p>Escanea el código cuando quieras y abrimos nuestro mapa.</p>
+    </div>
+
+    <section class="qr-panel" aria-label="Código QR de acceso">
+      <div class="qr-frame">
+        <img src="./assets/qr.png" alt="Código QR hacia La vuelta al mundo en 80 veranos juntos" width="600" height="600">
+      </div>
+      <p class="qr-caption">Escanea con la cámara de tu móvil</p>
+      <p class="qr-url">https://pablovalle.github.io/80-veranos/</p>
+      <div class="pass-box">
+        <span>Contraseña:</span>
+        <span id="pass-display" class="pass-value">________________________</span>
+      </div>
+    </section>
+
+    <footer class="card__footer">
+      <p class="sign">
+        Con todo mi cariño,
+        <strong>Pablo</strong>
+      </p>
+      <p class="motto">La vuelta al mundo<br>en 80 veranos juntos</p>
+    </footer>
+  </article>
+
+  <script>
+    (function () {
+      'use strict';
+      var input = document.getElementById('pass-input');
+      var display = document.getElementById('pass-display');
+      var printBtn = document.getElementById('print-btn');
+
+      if (input && display) {
+        input.addEventListener('input', function () {
+          var v = input.value.trim();
+          display.textContent = v || '________________________';
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
