@@ -9,18 +9,14 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const DEFAULT_COMPOSER_ERROR =
   'No se pudo guardar la historia. Comprueba la conexión e inténtalo otra vez.';
 const AUTHOR_LABELS = {
-  ella: 'Ella',
-  el: 'Él',
+  ella: 'Esther',
+  el: 'Pablo',
   ambos: 'Los dos',
 };
 const EDIT_ICON_PATH = 'M4 20h4l10-10-4-4L4 16v4Zm9.5-13.5 4 4';
 const DELETE_ICON_PATH =
   'M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13M10 11v6M14 11v6';
 const SYNC_DOT_CLASSES = ['is-syncing', 'is-error', 'is-offline', 'is-local'];
-const TOTAL_PHOTOS = PLACES.reduce(
-  (total, place) => total + (Array.isArray(place.photos) ? place.photos.length : 0),
-  0,
-);
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReducedMotion = () => reducedMotionQuery.matches;
@@ -49,22 +45,25 @@ const ui = {
   coverSubtitle: document.getElementById('cover-subtitle'),
   coverYears: document.getElementById('cover-years'),
   coverCounter: document.getElementById('cover-counter'),
-  coverModeBadge: document.getElementById('cover-mode-badge'),
   coverOpenBtn: document.getElementById('cover-open-btn'),
   coverVersion: document.getElementById('cover-version'),
 
   mapScreen: document.getElementById('screen-map'),
   mapCounter: document.getElementById('map-counter'),
+  mapSyncStatus: document.getElementById('map-sync-status'),
   mapSyncDot: document.getElementById('map-sync-dot'),
   mapSyncText: document.getElementById('map-sync-text'),
   mapRefreshBtn: document.getElementById('map-refresh-btn'),
   mapExportBtn: document.getElementById('map-export-btn'),
   mapLockBtn: document.getElementById('map-lock-btn'),
+  mapNewTripBtn: document.getElementById('map-new-trip-btn'),
   mapCanvas: document.getElementById('map-canvas'),
   mapHint: document.getElementById('map-hint'),
   mapRecenterBtn: document.getElementById('map-recenter-btn'),
   mapViewWorld: document.getElementById('map-view-world'),
   mapViewTrips: document.getElementById('map-view-trips'),
+  mapPickBanner: document.getElementById('map-pick-banner'),
+  mapPickCancelBtn: document.getElementById('map-pick-cancel-btn'),
   placeStrip: document.getElementById('place-strip'),
 
   placeBackdrop: document.getElementById('place-sheet-backdrop'),
@@ -88,6 +87,11 @@ const ui = {
   sheetStoriesEmpty: document.getElementById('sheet-stories-empty'),
   sheetAddFirstBtn: document.getElementById('sheet-add-first-btn'),
   sheetAddStoryBtn: document.getElementById('sheet-add-story-btn'),
+  sheetQuickNoteBtn: document.getElementById('sheet-quick-note-btn'),
+  sheetQuickPhotoBtn: document.getElementById('sheet-quick-photo-btn'),
+  sheetCreateTripBtn: document.getElementById('sheet-create-trip-btn'),
+  sheetPhotoInput: document.getElementById('sheet-photo-input'),
+  sheetDeleteTripBtn: document.getElementById('sheet-delete-trip-btn'),
 
   lightbox: document.getElementById('lightbox'),
   lightboxCloseBtn: document.getElementById('lightbox-close-btn'),
@@ -108,6 +112,23 @@ const ui = {
   composerError: document.getElementById('composer-error'),
   composerRetryBtn: document.getElementById('composer-retry-btn'),
 
+  tripSheet: document.getElementById('trip-sheet'),
+  tripForm: document.getElementById('trip-form'),
+  tripCancelBtn: document.getElementById('trip-cancel-btn'),
+  tripSaveBtn: document.getElementById('trip-save-btn'),
+  tripName: document.getElementById('trip-name'),
+  tripRegion: document.getElementById('trip-region'),
+  tripYear: document.getElementById('trip-year'),
+  tripAnnual: document.getElementById('trip-annual'),
+  tripGeocodeBtn: document.getElementById('trip-geocode-btn'),
+  tripPickMapBtn: document.getElementById('trip-pick-map-btn'),
+  tripCoordsStatus: document.getElementById('trip-coords-status'),
+  tripPhotosBtn: document.getElementById('trip-photos-btn'),
+  tripPhotosInput: document.getElementById('trip-photos-input'),
+  tripPhotosPreview: document.getElementById('trip-photos-preview'),
+  tripNote: document.getElementById('trip-note'),
+  tripError: document.getElementById('trip-error'),
+
   deleteModal: document.getElementById('delete-modal'),
   deleteCancelBtn: document.getElementById('delete-cancel-btn'),
   deleteConfirmBtn: document.getElementById('delete-confirm-btn'),
@@ -117,11 +138,14 @@ const ui = {
 
 ui.sheetBody = ui.placeSheet.querySelector('.sheet__body');
 ui.composerErrorText = ui.composerError.querySelector('p');
+ui.delModalTitle = document.getElementById('delete-modal-title');
 ui.sheetStoriesEmptyText = ui.sheetStoriesEmpty.querySelector('p');
 
 const state = {
   storiesByPlace: {},
   syncedAt: null,
+  customTrips: [],
+  customPhotos: {},
   activePlaceId: null,
   carouselPhotos: [],
   carouselIndex: 0,
@@ -129,6 +153,9 @@ const state = {
   lightboxToken: 0,
   composer: null,
   composerAuthor: 'ella',
+  tripDraft: { coords: null, coordsLabel: '', photos: [] },
+  tripPicking: false,
+  tripSaving: false,
   saving: false,
   pendingDelete: null,
   deleting: false,
@@ -188,9 +215,56 @@ function formatShortDate(value) {
   return text.replace(/\./g, '').replace(/\s+/g, ' ').trim();
 }
 
+function getBasePlaces() {
+  return [...PLACES, ...state.customTrips];
+}
+
+function getPlacePhotos(place) {
+  const base = Array.isArray(place?.photos) ? place.photos : [];
+  const extra = Array.isArray(state.customPhotos?.[place?.id])
+    ? state.customPhotos[place.id]
+    : [];
+  return extra.length ? [...base, ...extra] : base;
+}
+
+function withCustomPhotos(place) {
+  const photos = getPlacePhotos(place);
+  if (photos === place.photos) return place;
+  return { ...place, photos };
+}
+
 function getPlaceById(id) {
   if (id === NEXT_SUMMER.id) return NEXT_SUMMER;
-  return PLACES.find((place) => place.id === id) || null;
+  const place = getBasePlaces().find((item) => item.id === id) || null;
+  return place ? withCustomPhotos(place) : null;
+}
+
+function formatCoordsLabel(coords) {
+  const lat = Number(coords?.[0]);
+  const lng = Number(coords?.[1]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return '';
+  const latPart = `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? 'N' : 'S'}`;
+  const lngPart = `${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? 'E' : 'W'}`;
+  return `${latPart} · ${lngPart}`;
+}
+
+async function geocodeTripQuery(query) {
+  if (!query) return null;
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+  const res = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const lat = Number(data[0]?.lat);
+  const lng = Number(data[0]?.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return {
+    coords: [lat, lng],
+    displayName: typeof data[0]?.display_name === 'string' ? data[0].display_name : '',
+  };
 }
 
 function toast(message) {
@@ -220,9 +294,10 @@ function updateSyncAfterMutation() {
 }
 
 function updateMapCounter() {
-  const total = PLACES.length + 1;
+  const places = getBasePlaces();
+  const total = places.length + 1;
   let count = 0;
-  for (const place of PLACES) {
+  for (const place of places) {
     const list = state.storiesByPlace[place.id];
     if (Array.isArray(list) && list.length > 0) count += 1;
   }
@@ -231,15 +306,53 @@ function updateMapCounter() {
   ui.mapCounter.textContent = `${count} de ${total} destinos`;
 }
 
+function getChristmasCount(now = new Date()) {
+  const reached =
+    now.getMonth() > 11 || (now.getMonth() === 11 && now.getDate() >= 20);
+  return Math.max(1, now.getFullYear() - 2025 + (reached ? 1 : 0));
+}
+
+function getTogetherLabel(now = new Date()) {
+  const startYear = 2025;
+  const startMonth = 2; // Marzo
+  const startDay = 26;
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const day = now.getDate();
+  const beforeAnniversary =
+    month < startMonth || (month === startMonth && day < startDay);
+  const anniversaryYear = beforeAnniversary ? year - 1 : year;
+  const years = Math.max(0, anniversaryYear - startYear);
+  if (years === 0) return 'Casi 1 año juntos';
+  const nextAnniversary = new Date(anniversaryYear + 1, startMonth, startDay);
+  const today = new Date(year, month, day);
+  const daysToNext = Math.round(
+    (nextAnniversary.getTime() - today.getTime()) / 86400000,
+  );
+  if (daysToNext <= 92) {
+    return `Casi ${years + 1} años juntos`;
+  }
+  return years === 1 ? '1 año juntos' : `${years} años juntos`;
+}
+
+function updateCoverCounter() {
+  const places = getBasePlaces();
+  const totalPhotos = places.reduce(
+    (total, place) => total + getPlacePhotos(place).length,
+    0,
+  );
+  ui.coverCounter.textContent = `${places.length} destinos · ${totalPhotos} fotos · rumbo a los 80 veranos`;
+}
+
 function fillCoverTexts() {
   const couple = CONFIG.couple || {};
-  if (couple.kicker) ui.coverKicker.textContent = couple.kicker;
+  ui.coverKicker.textContent = `${getChristmasCount()}ª Navidad · Euskadi`;
   if (couple.title) {
     ui.coverTitle.textContent = couple.title;
     document.title = couple.title;
   }
   if (couple.subtitle) ui.coverSubtitle.textContent = couple.subtitle;
-  if (couple.yearsLabel) ui.coverYears.textContent = couple.yearsLabel;
+  ui.coverYears.textContent = getTogetherLabel();
   const version =
     typeof couple.version === 'string' ? couple.version.trim() : '';
   if (version) {
@@ -249,16 +362,15 @@ function fillCoverTexts() {
     ui.coverVersion.textContent = '';
     ui.coverVersion.hidden = true;
   }
-  ui.coverCounter.textContent = `${PLACES.length} destinos · ${TOTAL_PHOTOS} fotos · rumbo a los 80 veranos`;
-  ui.coverModeBadge.textContent =
-    CONFIG.demoPassphraseHint || 'Modo vista previa local';
+  updateCoverCounter();
 }
 
 function applyModeUi() {
   const isGist = store.isGistConfigured();
-  ui.coverModeBadge.hidden = isGist;
-  ui.mapExportBtn.hidden = false;
-  ui.mapLockBtn.hidden = !isGist;
+  ui.mapSyncStatus.hidden = !isGist;
+  ui.mapRefreshBtn.hidden = !isGist;
+  ui.mapExportBtn.hidden = !isGist;
+  ui.mapLockBtn.hidden = !store.requiresAuth();
   if (!isGist) setSyncStatus('local', 'Guardado local');
   else setSyncStatus('ok', 'Guardado');
 }
@@ -348,9 +460,53 @@ async function loadStoriesFromStore({ silent = false, manual = false } = {}) {
   }
 }
 
+async function refreshCustomDataIfChanged() {
+  if (store.getMode() !== 'gist') return false;
+  let trips;
+  let photos;
+  try {
+    [trips, photos] = await Promise.all([
+      store.loadCustomTrips(),
+      store.loadCustomPhotos(),
+    ]);
+  } catch {
+    return false;
+  }
+  const nextTrips = Array.isArray(trips) ? trips : [];
+  const nextPhotos =
+    photos && typeof photos === 'object' && !Array.isArray(photos)
+      ? photos
+      : {};
+  const previousSig = JSON.stringify({
+    trips: state.customTrips,
+    photos: state.customPhotos,
+  });
+  const nextSig = JSON.stringify({ trips: nextTrips, photos: nextPhotos });
+  if (previousSig === nextSig) return false;
+  const activeId = state.activePlaceId;
+  const beforeActive = activeId
+    ? JSON.stringify(getPlaceById(activeId))
+    : null;
+  state.customTrips = nextTrips;
+  state.customPhotos = nextPhotos;
+  if (state.map) mountAllMarkers();
+  buildPlaceStrip();
+  updateMapCounter();
+  updateCoverCounter();
+  if (activeId && !ui.placeSheet.hidden) {
+    const updated = getPlaceById(activeId);
+    if (updated && JSON.stringify(updated) !== beforeActive) {
+      renderPlaceSheet(updated);
+    }
+  }
+  return true;
+}
+
 function refreshSilently() {
   if (state.refreshing) return;
-  loadStoriesFromStore({ silent: true }).catch(() => {});
+  loadStoriesFromStore({ silent: true })
+    .then(() => refreshCustomDataIfChanged())
+    .catch(() => {});
 }
 
 function startPassiveSync() {
@@ -395,6 +551,11 @@ async function handleAuthSubmit(event) {
       ui.authError.hidden = false;
       return;
     }
+    await loadCustomData();
+    if (state.map) mountAllMarkers();
+    buildPlaceStrip();
+    updateMapCounter();
+    updateCoverCounter();
     ui.authInput.value = '';
     showCoverScreen();
     startPassiveSync();
@@ -409,6 +570,7 @@ async function handleManualRefresh() {
   ui.mapRefreshBtn.disabled = true;
   try {
     await loadStoriesFromStore({ manual: true });
+    await refreshCustomDataIfChanged();
   } catch {
     // El error ya se muestra en el estado y con toast.
   } finally {
@@ -438,10 +600,11 @@ function handleExport() {
 function buildPlaceStrip() {
   ui.placeStrip.replaceChildren();
   state.stripCardsById.clear();
-  for (const place of PLACES) {
+  for (const place of getBasePlaces()) {
     ui.placeStrip.append(createStripCard(place, false));
   }
   ui.placeStrip.append(createStripCard(NEXT_SUMMER, true));
+  if (state.activePlaceId) updateActiveUi(state.activePlaceId);
 }
 
 function createStripCard(place, isNext) {
@@ -462,7 +625,7 @@ function createStripCard(place, isNext) {
 
   const body = el('div', 'strip-card__body');
   body.append(el('strong', 'strip-card__title', place.name));
-  const photoCount = Array.isArray(place.photos) ? place.photos.length : 0;
+  const photoCount = getPlacePhotos(place).length;
   body.append(
     el(
       'small',
@@ -538,6 +701,27 @@ function addPlaceMarker(place, { isNext = false } = {}) {
   state.markersById.set(place.id, marker);
 }
 
+function removePlaceMarker(placeId) {
+  const marker = state.markersById.get(placeId);
+  if (marker && state.map) {
+    try {
+      state.map.removeLayer(marker);
+    } catch {
+      // Marcador ya eliminado.
+    }
+  }
+  state.markersById.delete(placeId);
+}
+
+function mountAllMarkers() {
+  if (!state.map) return;
+  for (const placeId of [...state.markersById.keys()]) {
+    removePlaceMarker(placeId);
+  }
+  for (const place of getBasePlaces()) addPlaceMarker(place);
+  addPlaceMarker(NEXT_SUMMER, { isNext: true });
+}
+
 function ensureMap() {
   if (state.map) return state.map;
   if (!window.L) {
@@ -584,8 +768,8 @@ function ensureMap() {
 
   state.map = map;
   state.markersById.clear();
-  for (const place of PLACES) addPlaceMarker(place);
-  addPlaceMarker(NEXT_SUMMER, { isNext: true });
+  mountAllMarkers();
+  map.on('click', handleMapClick);
 
   if (typeof ResizeObserver === 'function') {
     state.mapResizeObserver = new ResizeObserver(() => {
@@ -598,7 +782,10 @@ function ensureMap() {
 
 function fitAllBounds(animate = false) {
   if (!state.map || !window.L) return;
-  const coords = [...PLACES.map((place) => place.coords), NEXT_SUMMER.coords];
+  const coords = [
+    ...getBasePlaces().map((place) => place.coords),
+    NEXT_SUMMER.coords,
+  ];
   if (!coords.length) return;
   const bounds = window.L.latLngBounds(coords);
   const stripHeight = ui.placeStrip.offsetHeight || 148;
@@ -675,6 +862,7 @@ function updateActiveUi(placeId) {
 }
 
 function selectPlace(placeId) {
+  if (state.tripPicking) return;
   const place = getPlaceById(placeId);
   if (!place) return;
   state.activePlaceId = placeId;
@@ -719,6 +907,12 @@ function createCarouselPlaceholder(placeName, caption) {
 
 function renderPlaceSheet(place) {
   const isNext = place.id === NEXT_SUMMER.id;
+  ui.sheetQuickNoteBtn.hidden = false;
+  ui.sheetQuickPhotoBtn.hidden = isNext;
+  ui.sheetCreateTripBtn.hidden = !isNext;
+  if (ui.sheetDeleteTripBtn) {
+    ui.sheetDeleteTripBtn.hidden = place.isCustom !== true;
+  }
   ui.sheetRegion.textContent = isNext ? 'Destino abierto' : place.region || '';
   ui.sheetTitle.textContent = place.name || '';
   ui.sheetDate.textContent = isNext ? 'Por elegir juntos' : place.dateLabel || '';
@@ -1203,7 +1397,29 @@ async function saveComposer() {
 
 function openDeleteModal({ placeId, storyId }) {
   if (!placeId || !storyId) return;
-  state.pendingDelete = { placeId, storyId };
+  if (ui.delModalTitle) {
+    ui.delModalTitle.textContent = '¿Borrar esta historia? Desaparecerá para los dos.';
+  }
+  state.pendingDelete = { kind: 'story', placeId, storyId };
+  ui.deleteConfirmBtn.disabled = false;
+  ui.deleteCancelBtn.disabled = false;
+  ui.deleteModal.hidden = false;
+  pushOverlayState();
+  requestAnimationFrame(() => {
+    try {
+      ui.deleteCancelBtn.focus();
+    } catch {
+      // Sin foco disponible.
+    }
+  });
+}
+
+function openTripDeleteModal(placeId) {
+  if (!placeId) return;
+  if (ui.delModalTitle) {
+    ui.delModalTitle.textContent = '¿Borrar este viaje? Desaparecerá para los dos.';
+  }
+  state.pendingDelete = { kind: 'trip', placeId };
   ui.deleteConfirmBtn.disabled = false;
   ui.deleteCancelBtn.disabled = false;
   ui.deleteModal.hidden = false;
@@ -1232,6 +1448,23 @@ async function confirmDelete() {
   ui.deleteConfirmBtn.disabled = true;
   ui.deleteCancelBtn.disabled = true;
   try {
+    if (target.kind === 'trip') {
+      const trips = await store.deleteCustomTrip(target.placeId);
+      state.customTrips = Array.isArray(trips)
+        ? trips
+        : state.customTrips.filter((trip) => trip.id !== target.placeId);
+      removePlaceMarker(target.placeId);
+      if (state.activePlaceId === target.placeId) state.activePlaceId = null;
+      closeDeleteModal(false);
+      closePlaceSheet(false);
+      buildPlaceStrip();
+      updateMapCounter();
+      updateCoverCounter();
+      updateActiveUi(null);
+      updateSyncAfterMutation();
+      toast('Viaje borrado');
+      return;
+    }
     const result = await store.deleteStory(target.placeId, target.storyId);
     state.storiesByPlace = result?.storiesByPlace || state.storiesByPlace;
     state.syncedAt = result?.syncedAt || state.syncedAt;
@@ -1241,11 +1474,396 @@ async function confirmDelete() {
     if (state.activePlaceId === target.placeId) renderStoriesForActive();
     toast('Historia borrada');
   } catch {
-    toast('No se pudo borrar la historia');
+    toast(target.kind === 'trip' ? 'No se pudo borrar el viaje' : 'No se pudo borrar la historia');
   } finally {
     state.deleting = false;
     ui.deleteConfirmBtn.disabled = false;
     ui.deleteCancelBtn.disabled = false;
+  }
+}
+
+// ---------- Fotos comprimidas y nuevo viaje ----------
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () =>
+      resolve(typeof reader.result === 'string' ? reader.result : '');
+    reader.onerror = () => reject(new Error('No se pudo leer la foto.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadImageElement(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('No se pudo abrir la foto.'));
+    img.src = src;
+  });
+}
+
+async function compressImageFile(file, { maxSide = 1000, quality = 0.8 } = {}) {
+  if (!file || typeof file.type !== 'string' || !file.type.startsWith('image/')) {
+    throw new Error('El archivo no es una imagen.');
+  }
+  const dataUrl = await readFileAsDataUrl(file);
+  const img = await loadImageElement(dataUrl);
+  const width = img.naturalWidth || img.width;
+  const height = img.naturalHeight || img.height;
+  if (!width || !height) throw new Error('La foto no es válida.');
+  const scale = Math.min(1, maxSide / Math.max(width, height));
+  const outW = Math.max(1, Math.round(width * scale));
+  const outH = Math.max(1, Math.round(height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = outW;
+  canvas.height = outH;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('No se pudo procesar la foto.');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, outW, outH);
+  ctx.drawImage(img, 0, 0, outW, outH);
+  const src = canvas.toDataURL('image/jpeg', quality);
+  if (!src) throw new Error('No se pudo comprimir la foto.');
+  return { src, caption: '', alt: '' };
+}
+
+async function handleSheetPhotoChange(event) {
+  const files = Array.from(event.target.files || []);
+  event.target.value = '';
+  if (!files.length) return;
+  const placeId = state.activePlaceId;
+  if (!placeId) return;
+  const place = getPlaceById(placeId);
+  if (!place || place.id === NEXT_SUMMER.id) return;
+  const label = place.name || 'viaje';
+  const newPhotos = [];
+  for (const file of files) {
+    try {
+      const photo = await compressImageFile(file);
+      photo.alt = `Foto de ${label}`;
+      newPhotos.push(photo);
+    } catch {
+      // Archivo no válido: se omite.
+    }
+  }
+  if (!newPhotos.length) {
+    toast('No se pudieron añadir las fotos');
+    return;
+  }
+  try {
+    const previousCount = getPlacePhotos(place).length;
+    const map = await store.addCustomPhotos(placeId, newPhotos);
+    if (map && typeof map === 'object') {
+      state.customPhotos = map;
+    } else {
+      state.customPhotos = {
+        ...state.customPhotos,
+        [placeId]: [...(state.customPhotos[placeId] || []), ...newPhotos],
+      };
+    }
+    buildPlaceStrip();
+    updateCoverCounter();
+    const updated = getPlaceById(placeId);
+    if (updated && state.activePlaceId === placeId && !ui.placeSheet.hidden) {
+      renderPlaceSheet(updated);
+      requestAnimationFrame(() => {
+        try {
+          goToSlide(previousCount);
+        } catch {
+          // Carrusel aún no disponible.
+        }
+      });
+    }
+    toast('Foto añadida');
+  } catch {
+    toast('No se pudieron guardar las fotos');
+  }
+}
+
+function hideTripError() {
+  ui.tripError.hidden = true;
+  ui.tripError.textContent = '';
+}
+
+function setTripError(message) {
+  ui.tripError.textContent = message || 'No se pudo guardar el viaje.';
+  ui.tripError.hidden = false;
+}
+
+function renderTripPhotosPreview() {
+  ui.tripPhotosPreview.replaceChildren();
+  const photos = Array.isArray(state.tripDraft.photos)
+    ? state.tripDraft.photos
+    : [];
+  ui.tripPhotosPreview.hidden = photos.length === 0;
+  photos.forEach((photo, index) => {
+    const item = el('div', 'trip-photo');
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.alt || `Foto ${index + 1}`;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'trip-photo__remove';
+    remove.setAttribute('aria-label', `Quitar foto ${index + 1}`);
+    remove.textContent = '×';
+    remove.addEventListener('click', () => {
+      state.tripDraft.photos.splice(index, 1);
+      renderTripPhotosPreview();
+    });
+    item.append(img, remove);
+    ui.tripPhotosPreview.append(item);
+  });
+}
+
+function openTripSheet() {
+  state.tripDraft = { coords: null, coordsLabel: '', photos: [] };
+  state.tripPicking = false;
+  ui.tripName.value = '';
+  ui.tripRegion.value = '';
+  ui.tripYear.value = '2026';
+  ui.tripAnnual.checked = false;
+  ui.tripNote.value = '';
+  ui.tripPhotosInput.value = '';
+  ui.tripCoordsStatus.textContent = 'Sin ubicación todavía';
+  ui.tripSaveBtn.disabled = false;
+  ui.tripSaveBtn.textContent = 'Guardar';
+  hideTripError();
+  renderTripPhotosPreview();
+  ui.tripSheet.hidden = false;
+  pushOverlayState();
+  requestAnimationFrame(() => {
+    try {
+      ui.tripName.focus();
+    } catch {
+      // Sin foco disponible.
+    }
+  });
+}
+
+function closeTripSheet(fromPop = false) {
+  if (ui.tripSheet.hidden) return;
+  ui.tripSheet.hidden = true;
+  state.tripPicking = false;
+  ui.mapPickBanner.hidden = true;
+  ui.mapScreen.classList.remove('is-picking');
+  hideTripError();
+  maybePopOverlayHistory(fromPop);
+}
+
+function startMapPick() {
+  if (!state.map) ensureMap();
+  if (!state.map) {
+    setTripError('El mapa todavía no está listo. Inténtalo de nuevo.');
+    return;
+  }
+  state.tripPicking = true;
+  ui.tripSheet.hidden = true;
+  ui.placeSheet.hidden = true;
+  ui.placeBackdrop.hidden = true;
+  ui.mapPickBanner.hidden = false;
+  ui.mapScreen.classList.add('is-picking');
+  state.map.invalidateSize();
+  window.setTimeout(() => {
+    if (state.map) state.map.invalidateSize();
+  }, 80);
+}
+
+function cancelMapPick({ reopenSheet = true } = {}) {
+  if (!state.tripPicking) return;
+  state.tripPicking = false;
+  ui.mapPickBanner.hidden = true;
+  ui.mapScreen.classList.remove('is-picking');
+  if (reopenSheet) {
+    ui.tripSheet.hidden = false;
+    hideTripError();
+  }
+}
+
+function finishMapPick(coords) {
+  state.tripDraft.coords = [Number(coords[0]), Number(coords[1])];
+  state.tripDraft.coordsLabel = formatCoordsLabel(state.tripDraft.coords);
+  ui.tripCoordsStatus.textContent = `Ubicación: ${state.tripDraft.coordsLabel}`;
+  cancelMapPick({ reopenSheet: true });
+}
+
+function handleMapClick(event) {
+  if (!state.tripPicking) return;
+  const latlng = event?.latlng;
+  if (!latlng) return;
+  finishMapPick([latlng.lat, latlng.lng]);
+}
+
+async function handleTripGeocode() {
+  const name = ui.tripName.value.trim();
+  const region = ui.tripRegion.value.trim();
+  if (!name && !region) {
+    ui.tripCoordsStatus.textContent = 'Escribe el nombre del viaje para buscarlo.';
+    try {
+      ui.tripName.focus();
+    } catch {
+      // Sin foco disponible.
+    }
+    return;
+  }
+  ui.tripGeocodeBtn.disabled = true;
+  ui.tripCoordsStatus.textContent = 'Buscando en el mapa…';
+  hideTripError();
+  try {
+    const query = [name, region].filter(Boolean).join(', ');
+    const hit = await geocodeTripQuery(query);
+    if (!hit) {
+      ui.tripCoordsStatus.textContent =
+        'No encontramos el sitio. Prueba con más datos o elige tocando el mapa.';
+      return;
+    }
+    state.tripDraft.coords = hit.coords;
+    state.tripDraft.coordsLabel = formatCoordsLabel(hit.coords);
+    ui.tripCoordsStatus.textContent = `Ubicación: ${state.tripDraft.coordsLabel}`;
+  } catch {
+    ui.tripCoordsStatus.textContent =
+      'No se pudo buscar ahora. Elige tocando el mapa.';
+  } finally {
+    ui.tripGeocodeBtn.disabled = false;
+  }
+}
+
+async function handleTripPhotosChange(event) {
+  const files = Array.from(event.target.files || []);
+  event.target.value = '';
+  if (!files.length) return;
+  let added = 0;
+  for (const file of files) {
+    try {
+      const photo = await compressImageFile(file);
+      state.tripDraft.photos.push(photo);
+      added += 1;
+    } catch {
+      // Archivo no válido: se omite.
+    }
+  }
+  if (added > 0) {
+    renderTripPhotosPreview();
+    hideTripError();
+  } else {
+    toast('No se pudieron añadir las fotos');
+  }
+}
+
+async function saveTrip() {
+  if (state.tripSaving) return;
+  const name = ui.tripName.value.trim();
+  const region = ui.tripRegion.value.trim();
+  const note = ui.tripNote.value.trim();
+  const isAnnual = ui.tripAnnual.checked;
+  const yearDigits = ui.tripYear.value.replace(/[^0-9]/g, '');
+  const year = Number.parseInt(yearDigits, 10) || 2026;
+  if (!name) {
+    setTripError('Ponle un nombre al viaje.');
+    try {
+      ui.tripName.focus();
+    } catch {
+      // Sin foco disponible.
+    }
+    return;
+  }
+  hideTripError();
+  state.tripSaving = true;
+  const originalLabel = ui.tripSaveBtn.textContent;
+  ui.tripSaveBtn.disabled = true;
+  ui.tripSaveBtn.textContent = 'Guardando…';
+  try {
+    let coords = state.tripDraft.coords;
+    let coordsLabel = state.tripDraft.coordsLabel;
+    if (!coords) {
+      const query = [name, region].filter(Boolean).join(', ');
+      try {
+        const hit = await geocodeTripQuery(query);
+        if (hit) {
+          coords = hit.coords;
+          coordsLabel = formatCoordsLabel(hit.coords);
+        }
+      } catch {
+        // Se pedirá marcar en el mapa.
+      }
+    }
+    if (!coords) {
+      setTripError(
+        'No encontramos el sitio. Pulsa "Elegir tocando el mapa" para marcar el punto exacto.',
+      );
+      return;
+    }
+    const photos = state.tripDraft.photos.map((photo) => ({ ...photo }));
+    const slug =
+      name
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'viaje';
+    const id = `custom-${slug}-${Date.now().toString(36)}`;
+    const trip = {
+      id,
+      name,
+      region,
+      year,
+      isAnnual,
+      cover: photos[0]?.src || '',
+      shortTag: isAnnual ? 'Cada año' : `'${String(year).slice(-2)}`,
+      dateLabel: isAnnual ? 'Todos los años' : String(year),
+      coords,
+      coordsLabel: coordsLabel || formatCoordsLabel(coords),
+      memory: '',
+      photos,
+      isCustom: true,
+    };
+    const trips = await store.saveCustomTrip(trip);
+    state.customTrips = Array.isArray(trips)
+      ? trips
+      : [...state.customTrips, trip];
+    if (note) {
+      try {
+        const result = await store.saveStory(id, {
+          author: readLastAuthor(),
+          text: note,
+        });
+        state.storiesByPlace = result?.storiesByPlace || state.storiesByPlace;
+        state.syncedAt = result?.syncedAt || state.syncedAt;
+      } catch {
+        // El viaje ya está guardado aunque falle la primera nota.
+      }
+    }
+    closeTripSheet(false);
+    buildPlaceStrip();
+    updateMapCounter();
+    updateCoverCounter();
+    const storedTrip = getPlaceById(id) || withCustomPhotos(trip);
+    if (state.map) addPlaceMarker(storedTrip);
+    updateSyncAfterMutation();
+    state.activePlaceId = id;
+    ui.mapHint.hidden = true;
+    if (state.map) {
+      const zoom = Math.max(state.map.getZoom() || 5, 6);
+      if (prefersReducedMotion()) {
+        state.map.setView(coords, zoom, { animate: false });
+      } else {
+        state.map.flyTo(coords, zoom, { duration: 0.9 });
+      }
+    }
+    openPlaceSheet(id);
+    toast('Nuevo viaje añadido');
+  } catch (err) {
+    setTripError(
+      err && typeof err.message === 'string' && err.message
+        ? err.message
+        : 'No se pudo guardar el viaje.',
+    );
+  } finally {
+    state.tripSaving = false;
+    ui.tripSaveBtn.disabled = false;
+    ui.tripSaveBtn.textContent = originalLabel || 'Guardar';
   }
 }
 
@@ -1286,6 +1904,10 @@ function closeTopOverlay(fromPop) {
     closeComposer(fromPop);
     return;
   }
+  if (!ui.tripSheet.hidden && !state.tripPicking) {
+    closeTripSheet(fromPop);
+    return;
+  }
   if (!ui.placeSheet.hidden) {
     closePlaceSheet(fromPop);
   }
@@ -1294,6 +1916,10 @@ function closeTopOverlay(fromPop) {
 function handlePopstate() {
   if (state.suppressPopstate) {
     state.suppressPopstate = false;
+    return;
+  }
+  if (state.tripPicking) {
+    cancelMapPick({ reopenSheet: true });
     return;
   }
   closeTopOverlay(true);
@@ -1307,11 +1933,31 @@ function forceCloseOverlays() {
   ui.deleteModal.hidden = true;
   ui.composerSheet.hidden = true;
   hideComposerError();
+  if (ui.tripSheet) ui.tripSheet.hidden = true;
+  state.tripPicking = false;
+  state.tripDraft = { coords: null, coordsLabel: '', photos: [] };
+  if (ui.mapPickBanner) ui.mapPickBanner.hidden = true;
+  if (ui.mapScreen) ui.mapScreen.classList.remove('is-picking');
+  hideTripError();
   ui.placeSheet.hidden = true;
   ui.placeBackdrop.hidden = true;
   state.composer = null;
   state.pendingDelete = null;
   state.suppressPopstate = false;
+  try {
+    window.history.replaceState({}, '');
+  } catch {
+    // History API no disponible.
+  }
+}
+
+function resetCustomData() {
+  state.customTrips = [];
+  state.customPhotos = {};
+  if (state.map) mountAllMarkers();
+  if (ui.placeStrip) buildPlaceStrip();
+  updateMapCounter();
+  updateCoverCounter();
 }
 
 function handleLock() {
@@ -1322,6 +1968,7 @@ function handleLock() {
   state.activePlaceId = null;
   state.carouselPhotos = [];
   state.carouselIndex = 0;
+  resetCustomData();
   updateActiveUi(null);
   updateMapCounter();
   showAuthScreen();
@@ -1351,6 +1998,12 @@ function handleGlobalKeydown(event) {
   } else if (!ui.composerSheet.hidden) {
     event.preventDefault();
     closeComposer(false);
+  } else if (state.tripPicking) {
+    event.preventDefault();
+    cancelMapPick({ reopenSheet: true });
+  } else if (!ui.tripSheet.hidden) {
+    event.preventDefault();
+    closeTripSheet(false);
   } else if (!ui.placeSheet.hidden) {
     event.preventDefault();
     closePlaceSheet(false);
@@ -1395,11 +2048,30 @@ function bindEvents() {
   ui.mapRefreshBtn.addEventListener('click', handleManualRefresh);
   ui.mapLockBtn.addEventListener('click', handleLock);
   ui.mapExportBtn.addEventListener('click', handleExport);
+  ui.mapNewTripBtn.addEventListener('click', openTripSheet);
+  ui.mapPickCancelBtn.addEventListener('click', () =>
+    cancelMapPick({ reopenSheet: true }),
+  );
 
   ui.placeBackdrop.addEventListener('click', () => closePlaceSheet(false));
   ui.sheetCloseBtn.addEventListener('click', () => closePlaceSheet(false));
   ui.sheetAddStoryBtn.addEventListener('click', () => openComposer({ story: null }));
   ui.sheetAddFirstBtn.addEventListener('click', () => openComposer({ story: null }));
+  ui.sheetQuickNoteBtn.addEventListener('click', () =>
+    openComposer({ story: null }),
+  );
+  ui.sheetQuickPhotoBtn.addEventListener('click', () => {
+    try {
+      ui.sheetPhotoInput.click();
+    } catch {
+      // Sin selector de archivos disponible.
+    }
+  });
+  ui.sheetPhotoInput.addEventListener('change', handleSheetPhotoChange);
+  ui.sheetCreateTripBtn.addEventListener('click', openTripSheet);
+  ui.sheetDeleteTripBtn.addEventListener('click', () => {
+    if (state.activePlaceId) openTripDeleteModal(state.activePlaceId);
+  });
 
   ui.sheetCarouselPrev.addEventListener('click', () =>
     goToSlide(state.carouselIndex - 1),
@@ -1477,6 +2149,25 @@ function bindEvents() {
     if (!ui.composerError.hidden) hideComposerError();
   });
 
+  ui.tripForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    saveTrip();
+  });
+  ui.tripCancelBtn.addEventListener('click', () => closeTripSheet(false));
+  ui.tripGeocodeBtn.addEventListener('click', handleTripGeocode);
+  ui.tripPickMapBtn.addEventListener('click', startMapPick);
+  ui.tripPhotosBtn.addEventListener('click', () => {
+    try {
+      ui.tripPhotosInput.click();
+    } catch {
+      // Sin selector de archivos disponible.
+    }
+  });
+  ui.tripPhotosInput.addEventListener('change', handleTripPhotosChange);
+  ui.tripName.addEventListener('input', () => {
+    if (!ui.tripError.hidden) hideTripError();
+  });
+
   ui.deleteCancelBtn.addEventListener('click', () => closeDeleteModal(false));
   ui.deleteConfirmBtn.addEventListener('click', confirmDelete);
 
@@ -1487,19 +2178,39 @@ function bindEvents() {
   window.addEventListener('offline', handleOffline);
 }
 
+async function loadCustomData() {
+  try {
+    const [trips, photos] = await Promise.all([
+      store.loadCustomTrips(),
+      store.loadCustomPhotos(),
+    ]);
+    state.customTrips = Array.isArray(trips) ? trips : [];
+    state.customPhotos =
+      photos && typeof photos === 'object' && !Array.isArray(photos)
+        ? photos
+        : {};
+  } catch {
+    state.customTrips = [];
+    state.customPhotos = {};
+  }
+}
+
 async function init() {
   fillCoverTexts();
+  await loadCustomData();
   buildPlaceStrip();
   applyModeUi();
   state.composerAuthor = readLastAuthor();
   applyAuthorSelection(state.composerAuthor, { persist: false });
   updateMapCounter();
+  updateCoverCounter();
   bindEvents();
 
-  if (store.isGistConfigured()) {
+  if (store.requiresAuth()) {
     if (store.hasSavedSession()) {
       try {
         await loadStoriesFromStore({ silent: true });
+        await refreshCustomDataIfChanged();
         showCoverScreen();
         startPassiveSync();
       } catch (err) {
@@ -1515,7 +2226,7 @@ async function init() {
     try {
       await loadStoriesFromStore({ silent: true });
     } catch {
-      // En modo local no debería fallar; la portada sigue disponible.
+      // Sin sesión guardada no debería fallar; la portada sigue disponible.
     }
     showCoverScreen();
   }

@@ -139,6 +139,53 @@ export async function encryptToken(token, passphrase, iterations = 600000) {
  * @param {string} passphrase
  * @returns {Promise<string>}
  */
+/**
+ * Verifica una contraseña contra un hash PBKDF2-HMAC-SHA256 (32 bytes).
+ * @param {{ salt: string, hash: string, iterations: number }} passphraseAuth
+ * @param {string} passphrase
+ * @returns {Promise<boolean>}
+ */
+export async function verifyPassphrase(passphraseAuth, passphrase) {
+  if (!passphraseAuth || typeof passphraseAuth !== 'object') {
+    throw new Error('Verificación inválida: se esperaba un objeto con salt, hash e iterations.');
+  }
+  const iterations = Number(passphraseAuth.iterations);
+  if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_ITERATIONS) {
+    throw new Error('Verificación inválida: "iterations" debe ser un entero positivo razonable.');
+  }
+  const salt = base64ToBytes(passphraseAuth.salt, 'salt');
+  const expected = base64ToBytes(passphraseAuth.hash, 'hash');
+  if (salt.length === 0) {
+    throw new Error('Verificación inválida: "salt" está vacío.');
+  }
+  if (expected.length !== 32) {
+    throw new Error('Verificación inválida: "hash" debe tener 32 bytes.');
+  }
+  if (typeof passphrase !== 'string' || passphrase.length === 0) return false;
+
+  const subtle = getCrypto().subtle;
+  const material = await subtle.importKey(
+    'raw',
+    encoder.encode(passphrase),
+    'PBKDF2',
+    false,
+    ['deriveBits'],
+  );
+  const derived = new Uint8Array(
+    await subtle.deriveBits(
+      { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+      material,
+      256,
+    ),
+  );
+  if (derived.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i += 1) {
+    diff |= derived[i] ^ expected[i];
+  }
+  return diff === 0;
+}
+
 export async function decryptToken(payload, passphrase) {
   const { salt, iv, ciphertext, iterations } = validatePayload(payload);
   if (typeof passphrase !== 'string' || passphrase.length === 0) {

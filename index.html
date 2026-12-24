@@ -75,7 +75,6 @@
         <p id="cover-years" class="cover-years">Casi dos años juntos</p>
         <span class="cover-rule" aria-hidden="true"></span>
         <p id="cover-counter" class="cover-counter">Un atlas por escribir</p>
-        <p id="cover-mode-badge" class="badge cover-mode-badge" hidden>Modo vista previa local</p>
         <button id="cover-open-btn" class="btn btn--primary btn--hero" type="button">Abrir nuestro atlas</button>
       </div>
 
@@ -94,12 +93,13 @@
       </div>
 
       <div class="map-header__tools">
-        <p id="map-sync-status" class="sync-status" aria-live="polite">
+        <p id="map-sync-status" class="sync-status" aria-live="polite" hidden>
           <span id="map-sync-dot" class="sync-dot" aria-hidden="true"></span>
           <span id="map-sync-text" class="sync-text">Guardado</span>
         </p>
+        <button id="map-new-trip-btn" class="btn btn--primary map-new-trip-btn" type="button">+ Nuevo viaje</button>
         <div class="icon-group">
-          <button id="map-refresh-btn" class="icon-btn" type="button" aria-label="Actualizar historias" title="Actualizar">
+          <button id="map-refresh-btn" class="icon-btn" type="button" aria-label="Actualizar historias" title="Actualizar" hidden>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
               <path d="M20 11a8 8 0 1 0-2.3 6.1M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -146,6 +146,11 @@
         </svg>
       </button>
 
+      <div id="map-pick-banner" class="map-pick-banner" hidden role="region" aria-live="polite">
+        <p class="map-pick-banner__text">Toca el punto exacto en el mapa</p>
+        <button id="map-pick-cancel-btn" class="btn btn--quiet btn--small" type="button">Cancelar</button>
+      </div>
+
       <div id="place-strip" class="place-strip" aria-label="Sitios de nuestro atlas"></div>
     </div>
   </section>
@@ -172,6 +177,13 @@
           <p id="sheet-coords" class="place-coords"></p>
         </div>
       </header>
+
+      <div class="sheet-quick-actions">
+        <button id="sheet-quick-note-btn" class="quick-pill quick-pill--note" type="button">+ Añadir recuerdo</button>
+        <button id="sheet-quick-photo-btn" class="quick-pill quick-pill--photo" type="button">+ Añadir foto</button>
+        <button id="sheet-create-trip-btn" class="quick-pill quick-pill--trip" type="button" hidden>+ Añadir viaje aquí</button>
+        <input id="sheet-photo-input" type="file" accept="image/*" multiple hidden>
+      </div>
 
       <section id="sheet-carousel-wrap" class="carousel-wrap" aria-label="Fotos del sitio">
         <div id="sheet-carousel" class="carousel carousel-stage" tabindex="0" aria-label="Galería de fotos"></div>
@@ -216,6 +228,8 @@
           <button id="sheet-add-first-btn" class="btn btn--ghost" type="button">Escribir la primera</button>
         </div>
       </section>
+
+      <button id="sheet-delete-trip-btn" class="sheet-delete-trip" type="button" hidden>Borrar este viaje</button>
     </div>
 
     <div class="sheet__footer">
@@ -265,8 +279,8 @@
         <fieldset class="composer__field">
           <legend class="field-label">¿Quién lo escribe?</legend>
           <div id="composer-authors" class="author-chips">
-            <button class="author-chip author-chip--ella" type="button" data-author="ella" aria-pressed="false">Ella</button>
-            <button class="author-chip author-chip--el" type="button" data-author="el" aria-pressed="false">Él</button>
+            <button class="author-chip author-chip--ella" type="button" data-author="ella" aria-pressed="false">Esther</button>
+            <button class="author-chip author-chip--el" type="button" data-author="el" aria-pressed="false">Pablo</button>
             <button class="author-chip author-chip--ambos" type="button" data-author="ambos" aria-pressed="false">Los dos</button>
           </div>
         </fieldset>
@@ -280,6 +294,63 @@
           <p>No se pudo guardar la historia. Comprueba la conexión e inténtalo otra vez.</p>
           <button id="composer-retry-btn" class="btn btn--ghost btn--small" type="button">Reintentar</button>
         </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Hoja de nuevo viaje -->
+  <section id="trip-sheet" class="composer trip-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="trip-title">
+    <form id="trip-form" class="composer__form" novalidate>
+      <header class="composer__bar">
+        <button id="trip-cancel-btn" class="btn btn--quiet btn--small" type="button">Cancelar</button>
+        <h2 id="trip-title" class="composer__title">Nuevo viaje</h2>
+        <button id="trip-save-btn" class="btn btn--primary btn--small" type="submit">Guardar</button>
+      </header>
+
+      <div class="composer__body">
+        <div class="composer__field">
+          <label class="field-label" for="trip-name">Nombre del viaje</label>
+          <input id="trip-name" name="name" type="text" maxlength="80" required autocomplete="off" placeholder="Menorca, Japón…">
+        </div>
+
+        <div class="composer__field">
+          <label class="field-label" for="trip-region">Región o país</label>
+          <input id="trip-region" name="region" type="text" maxlength="80" autocomplete="off" placeholder="España, Italia…">
+        </div>
+
+        <div class="trip-row">
+          <div class="composer__field trip-year-field">
+            <label class="field-label" for="trip-year">Año</label>
+            <input id="trip-year" name="year" type="text" inputmode="numeric" maxlength="4" value="2026" placeholder="2026">
+          </div>
+          <label class="checkbox-row trip-annual-row" for="trip-annual">
+            <input id="trip-annual" name="annual" type="checkbox">
+            <span>Vamos todos los años</span>
+          </label>
+        </div>
+
+        <fieldset class="composer__field trip-location">
+          <legend class="field-label">Ubicación</legend>
+          <div class="trip-location__actions">
+            <button id="trip-geocode-btn" class="btn btn--ghost btn--small" type="button">Buscar en el mapa</button>
+            <button id="trip-pick-map-btn" class="btn btn--ghost btn--small" type="button">Elegir tocando el mapa</button>
+          </div>
+          <p id="trip-coords-status" class="trip-coords-status">Sin ubicación todavía</p>
+        </fieldset>
+
+        <div class="composer__field">
+          <span class="field-label">Fotos</span>
+          <button id="trip-photos-btn" class="btn btn--ghost btn--small" type="button">Añadir fotos del móvil</button>
+          <input id="trip-photos-input" type="file" accept="image/*" multiple hidden>
+          <div id="trip-photos-preview" class="trip-photos-preview" aria-label="Fotos seleccionadas" hidden></div>
+        </div>
+
+        <div class="composer__field">
+          <label class="field-label" for="trip-note">Primera nota (opcional)</label>
+          <textarea id="trip-note" name="note" rows="4" maxlength="2000" placeholder="Primera frase o recuerdo del sitio (opcional)"></textarea>
+        </div>
+
+        <p id="trip-error" class="form-error" role="alert" hidden></p>
       </div>
     </form>
   </section>
