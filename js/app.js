@@ -295,15 +295,13 @@ function updateSyncAfterMutation() {
 
 function updateMapCounter() {
   const places = getBasePlaces();
-  const total = places.length + 1;
-  let count = 0;
-  for (const place of places) {
-    const list = state.storiesByPlace[place.id];
-    if (Array.isArray(list) && list.length > 0) count += 1;
-  }
-  const nextList = state.storiesByPlace[NEXT_SUMMER.id];
-  if (Array.isArray(nextList) && nextList.length > 0) count += 1;
-  ui.mapCounter.textContent = `${count} de ${total} destinos`;
+  const totalPhotos = places.reduce(
+    (total, place) => total + getPlacePhotos(place).length,
+    0,
+  );
+  const destLabel = places.length === 1 ? '1 destino' : `${places.length} destinos`;
+  const photoLabel = totalPhotos === 1 ? '1 foto' : `${totalPhotos} fotos`;
+  ui.mapCounter.textContent = `${destLabel} · ${photoLabel}`;
 }
 
 function getChristmasCount(now = new Date()) {
