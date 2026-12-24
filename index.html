@@ -52,35 +52,46 @@
     </div>
   </section>
 
-  <!-- Portada de libro fotográfico -->
+  <!-- Portada -->
   <section id="screen-cover" class="screen screen--cover" aria-labelledby="cover-title">
     <div class="cover-frame">
-      <p id="cover-kicker" class="eyebrow cover-kicker">2ª Navidad · Euskadi</p>
-
-      <div class="cover-triptych" aria-label="París, Roma y Nápoles">
-        <figure class="cover-photo">
-          <img src="./assets/fotos/paris/01.webp" alt="París" width="900" height="1600" loading="eager" decoding="async">
-        </figure>
-        <figure class="cover-photo">
-          <img src="./assets/fotos/roma/01.webp" alt="Roma" width="900" height="1600" loading="eager" decoding="async">
-        </figure>
-        <figure class="cover-photo">
-          <img src="./assets/fotos/napoles/01.webp" alt="Nápoles" width="900" height="1600" loading="eager" decoding="async">
-        </figure>
-      </div>
-
-      <div class="cover-content">
+      <header class="cover-header">
+        <p id="cover-kicker" class="cover-kicker">Esther &amp; Pablo · 2ª Navidad</p>
         <h1 id="cover-title" class="cover-title">La vuelta al mundo en 80 veranos juntos</h1>
-        <p id="cover-subtitle" class="cover-subtitle">Para ti</p>
-        <p id="cover-years" class="cover-years">Casi dos años juntos</p>
-        <span class="cover-rule" aria-hidden="true"></span>
-        <p id="cover-counter" class="cover-counter">Un atlas por escribir</p>
-        <button id="cover-open-btn" class="btn btn--primary btn--hero" type="button">Abrir nuestro atlas</button>
+        <div class="cover-subline">
+          <p id="cover-subtitle" class="cover-subtitle">Para ti</p>
+          <span class="cover-subline__sep" aria-hidden="true">·</span>
+          <p id="cover-years" class="cover-years">Casi 2 años juntos</p>
+        </div>
+      </header>
+
+      <div class="cover-showcase" aria-label="Recuerdos de París, Roma y Nápoles">
+        <div class="cover-triptych">
+          <figure class="cover-photo">
+            <img src="./assets/fotos/paris/01.webp" alt="París" width="900" height="1600" loading="eager" decoding="async">
+            <figcaption class="cover-photo__cap">París</figcaption>
+          </figure>
+          <figure class="cover-photo">
+            <img src="./assets/fotos/roma/01.webp" alt="Roma" width="900" height="1600" loading="eager" decoding="async">
+            <figcaption class="cover-photo__cap">Roma</figcaption>
+          </figure>
+          <figure class="cover-photo">
+            <img src="./assets/fotos/napoles/01.webp" alt="Nápoles" width="900" height="1600" loading="eager" decoding="async">
+            <figcaption class="cover-photo__cap">Nápoles</figcaption>
+          </figure>
+        </div>
       </div>
 
-      <footer class="cover-footer">
-        <span id="cover-version" class="cover-version"></span>
-      </footer>
+      <div class="cover-actions">
+        <button id="cover-open-btn" class="btn btn--primary btn--hero" type="button">
+          <span>Abrir nuestro atlas</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <p id="cover-counter" class="cover-counter">8 destinos · 56 fotos · rumbo a los 80 veranos</p>
+        <span id="cover-version" class="cover-version" hidden></span>
+      </div>
     </div>
   </section>
 

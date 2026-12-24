@@ -16,7 +16,7 @@ export const CONFIG = {
   couple: {
     title: 'La vuelta al mundo en 80 veranos juntos',
     subtitle: 'Para ti',
-    kicker: '2ª NAVIDAD · EUSKADI',
+    kicker: 'Esther & Pablo · 2ª Navidad',
     yearsLabel: 'Casi dos años juntos',
     christmasLabel: '2ª Navidad',
     version: '',

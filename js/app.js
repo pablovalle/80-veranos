@@ -346,7 +346,7 @@ function updateCoverCounter() {
 
 function fillCoverTexts() {
   const couple = CONFIG.couple || {};
-  ui.coverKicker.textContent = `${getChristmasCount()}ª Navidad · Euskadi`;
+  ui.coverKicker.textContent = `Esther & Pablo · ${getChristmasCount()}ª Navidad`;
   if (couple.title) {
     ui.coverTitle.textContent = couple.title;
     document.title = couple.title;
