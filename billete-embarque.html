@@ -3,578 +3,658 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>Billete de embarque 80V · La vuelta al mundo en 80 veranos juntos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarjeta de embarque · Vuelo EP 080 · Esther &amp; Pablo</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 
   <style>
     :root {
-      --page: #FFFFFF;
-      --surface: #FFFFFF;
-      --band: #F5F5F7;
-      --glass: rgba(255, 255, 255, 0.84);
-      --ink: #1D1D1F;
-      --ink-soft: #6E6E73;
-      --ink-muted: #86868B;
-      --hairline: rgba(29, 29, 31, 0.08);
-      --hairline-strong: rgba(29, 29, 31, 0.14);
-      --rose: #D989A8;
-      --rose-deep: #9C4E6D;
-      --rose-soft: #FDF2F6;
-      --rose-border: rgba(217, 137, 168, 0.28);
+      --navy: #142238;
+      --navy-mid: #1F3556;
       --sky: #7AB4E6;
-      --sky-deep: #346B9E;
-      --sky-soft: #EFF6FD;
-      --sky-border: rgba(122, 180, 230, 0.30);
-      --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-      --radius-pill: 980px;
-      --radius-card: 22px;
-      --ease: cubic-bezier(.28, .11, .32, 1);
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
+      --sky-pale: #EDF5FC;
+      --rose: #D989A8;
+      --rose-pale: #FDF2F6;
+      --paper: #FDFCFA;
+      --paper-stub: #F7F8FA;
+      --ink: #161B22;
+      --ink-soft: #566070;
+      --ink-muted: #848E9E;
+      --line: rgba(20, 34, 56, 0.12);
+      --line-strong: rgba(20, 34, 56, 0.22);
+      --ticket-w: 204mm;
+      --ticket-h: 84mm;
+      --scale-print: 1;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      min-height: 100dvh;
-      padding:
-        calc(18px + var(--safe-top))
-        calc(14px + var(--safe-right))
-        calc(40px + var(--safe-bottom))
-        calc(14px + var(--safe-left));
       background:
-        radial-gradient(56% 46% at 10% 6%, rgba(122, 180, 230, 0.12), rgba(122, 180, 230, 0) 70%),
-        radial-gradient(56% 46% at 90% 8%, rgba(217, 137, 168, 0.12), rgba(217, 137, 168, 0) 72%),
-        #FFFFFF;
+        radial-gradient(circle at 18% 14%, rgba(122, 180, 230, 0.16), transparent 46%),
+        radial-gradient(circle at 82% 20%, rgba(217, 137, 168, 0.16), transparent 46%),
+        #ECEFF4;
       color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.55;
-      letter-spacing: -0.012em;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    button,
-    input {
-      font: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--sky-deep);
-      outline-offset: 3px;
-    }
-
-    code {
-      padding: 1px 5px;
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      background: var(--sky-soft);
-      font-family: var(--font-mono);
-      font-size: 0.82em;
-      color: var(--sky-deep);
-    }
-
-    /* ---------- Panel de configuración (no se imprime) ---------- */
-
-    .config {
-      width: min(100%, 860px);
-      margin: 0 auto 20px;
-      padding: 20px 20px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: var(--radius-card);
-      background: var(--glass);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.04), 0 12px 32px rgba(29, 29, 31, 0.07);
-    }
-
-    .config__head {
-      margin-bottom: 16px;
-    }
-
-    .config__title {
-      margin: 0 0 5px;
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-
-    .config__lead {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 0.8rem;
-      line-height: 1.5;
-    }
-
-    .config__grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .config__field {
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* ---------- Barra de control (solo pantalla) ---------- */
+    .controls {
+      width: min(100%, 820px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px 16px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(20, 34, 56, 0.10);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      box-shadow: 0 8px 28px rgba(20, 34, 56, 0.06);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1 1 200px;
       min-width: 0;
     }
 
-    .config__label {
-      font-size: 0.64rem;
+    .ctrl-label {
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       color: var(--ink-soft);
+      letter-spacing: 0.01em;
     }
 
-    #site-url {
-      width: 100%;
-      min-height: 46px;
-      padding: 0 14px;
-      border: 1px solid var(--hairline-strong);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.9);
-      font-size: 0.9rem;
-      color: var(--ink);
-      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-    }
-
-    #site-url:focus {
-      border-color: var(--sky);
+    .ctrl-input {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
       background: #FFFFFF;
-      outline: none;
-      box-shadow: 0 0 0 4px rgba(122, 180, 230, 0.16);
+      font: 500 0.82rem/1 "JetBrains Mono", monospace;
+      color: var(--ink);
     }
 
-    .config__actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .ctrl-input:focus {
+      outline: 2px solid var(--sky);
+      outline-offset: 1px;
     }
 
-    .btn {
+    .size-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 980px;
+      background: #EEF1F6;
+      border: 1px solid var(--line);
+    }
+
+    .size-btn {
+      height: 32px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 980px;
+      background: transparent;
+      color: var(--ink-soft);
+      font: 600 0.76rem/1 "Inter", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .size-btn.is-active {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(20, 34, 56, 0.12);
+    }
+
+    .btn-print {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      text-decoration: none;
-      transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-    }
-
-    .btn:active {
-      transform: translateY(1px) scale(0.99);
-    }
-
-    .btn--primary {
-      background: var(--ink);
+      gap: 8px;
+      height: 38px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 980px;
+      background: var(--navy);
       color: #FFFFFF;
-      border-color: var(--ink);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px rgba(29, 29, 31, 0.16);
+      font: 600 0.82rem/1 "Inter", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.16s ease;
     }
 
-    .btn--primary:hover {
-      background: #2C2C2F;
-      border-color: #2C2C2F;
+    .btn-print:hover {
+      background: #0A1526;
       transform: translateY(-1px);
     }
 
-    .btn--ghost {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
-      border-color: var(--hairline-strong);
+    .ctrl-note {
+      width: 100%;
+      margin: 0;
+      font-size: 0.73rem;
+      color: var(--ink-muted);
     }
 
-    .btn--ghost:hover {
-      background: #FFFFFF;
-      border-color: rgba(29, 29, 31, 0.22);
-    }
-
-    .file-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .file-input:focus-visible + label {
-      outline: 2px solid var(--sky-deep);
-      outline-offset: 3px;
-    }
-
-    .config__status {
-      min-height: 1.3em;
-      margin: 10px 0 0;
-      color: var(--ink-soft);
-      font-size: 0.72rem;
-      line-height: 1.4;
-    }
-
-    /* ---------- Billete tipo Apple Wallet ---------- */
-
+    /* ---------- Escenario del billete ---------- */
     .stage {
+      width: 100%;
       display: flex;
       justify-content: center;
+      overflow-x: auto;
+      padding: 8px 4px 16px;
     }
 
-    .ticket {
+    /* ---------- Billete de embarque hiper-realista ---------- */
+    .boarding-pass {
       position: relative;
-      width: min(100%, 860px);
-      border: 1px solid rgba(29, 29, 31, 0.10);
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.04), 0 18px 48px rgba(29, 29, 31, 0.10);
+      display: grid;
+      grid-template-columns: 1fr 224px;
+      width: 820px;
+      min-width: 820px;
+      min-height: 334px;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow:
+        0 24px 60px rgba(20, 34, 56, 0.16),
+        0 4px 14px rgba(20, 34, 56, 0.08),
+        0 0 0 1px rgba(20, 34, 56, 0.08);
       overflow: hidden;
+      transform-origin: top center;
     }
 
-    .ticket::before {
+    body[data-size="compact"] .boarding-pass {
+      width: 660px;
+      min-width: 660px;
+      grid-template-columns: 1fr 194px;
+      min-height: 294px;
+    }
+
+    /* Fondo sutil tipo papel de seguridad / patrón cartográfico */
+    .pass-main,
+    .pass-stub {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pass-main {
+      background:
+        radial-gradient(circle at 86% 78%, rgba(122, 180, 230, 0.09), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(217, 137, 168, 0.09), transparent 44%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0px,
+          transparent 11px,
+          rgba(20, 34, 56, 0.014) 11px,
+          rgba(20, 34, 56, 0.014) 12px
+        ),
+        var(--paper);
+    }
+
+    .pass-stub {
+      background:
+        linear-gradient(180deg, rgba(237, 245, 252, 0.55) 0%, rgba(253, 242, 246, 0.45) 100%),
+        var(--paper-stub);
+      border-left: 1.5px dashed rgba(20, 34, 56, 0.24);
+    }
+
+    /* Muescas troqueladas de corte superior e inferior */
+    .pass-stub::before,
+    .pass-stub::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--sky), var(--rose));
-      opacity: 0.55;
+      left: -10px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ECEFF4;
+      box-shadow: inset 0 0 0 1px rgba(20, 34, 56, 0.08);
+      z-index: 5;
     }
 
-    .ticket__head {
+    .pass-stub::before { top: -10px; }
+    .pass-stub::after { bottom: -10px; }
+
+    /* Banda superior de aerolínea */
+    .pass-band {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 30px 22px 18px;
+      gap: 12px;
+      height: 46px;
+      padding: 0 22px;
+      background: linear-gradient(95deg, var(--navy) 0%, var(--navy-mid) 74%, #2B456B 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--sky) 0%, var(--rose) 100%) 1;
     }
 
-    .ticket__overline {
-      margin: 0 0 10px;
+    .pass-stub .pass-band {
+      padding: 0 16px;
+      background: linear-gradient(95deg, #22395C 0%, var(--navy) 100%);
+    }
+
+    .airline {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .airline__logo {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .airline__name {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .band-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cabin-pill {
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .band-type {
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Cuerpo principal del billete */
+    .main-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 22px 13px;
+      gap: 12px;
+    }
+
+    body[data-size="compact"] .main-body {
+      padding: 12px 16px 10px;
+      gap: 9px;
+    }
+
+    /* Fila ruta IATA */
+    .route-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .iata {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .iata--right {
+      text-align: right;
+    }
+
+    .iata__code {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+    }
+
+    body[data-size="compact"] .iata__code {
+      font-size: 2.15rem;
+    }
+
+    .iata__city {
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-soft);
     }
 
-    .ticket__flight {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 10vw, 3.5rem);
-      font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-    }
-
-    .ticket__tagline {
-      margin: 12px 0 0;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .iata__sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.58rem;
       color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
     }
 
-    .ticket__stamp {
+    .flight-arc {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 0 4px;
+    }
+
+    .flight-arc__track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .flight-arc__line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--sky) 0%, var(--rose) 100%);
+      opacity: 0.75;
+    }
+
+    .flight-arc__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--navy);
       flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      width: 76px;
-      height: 76px;
-      padding: 8px;
-      border: 1px solid var(--rose-border);
-      border-radius: 20px;
-      background: var(--rose-soft);
-      box-shadow: 0 8px 20px rgba(29, 29, 31, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
-      color: var(--rose-deep);
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.25;
-      text-align: center;
+    }
+
+    .flight-arc__plane {
+      margin: 0 8px;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .flight-arc__meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
       text-transform: uppercase;
     }
 
-    .ticket__perf {
-      position: relative;
-      height: 0;
-      margin: 0 20px;
-      border-top: 1px dashed var(--hairline-strong);
-    }
-
-    .ticket__perf::before,
-    .ticket__perf::after {
-      content: "";
-      position: absolute;
-      top: -8px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--page);
-      border: 1px solid rgba(29, 29, 31, 0.10);
-    }
-
-    .ticket__perf::before {
-      left: -28px;
-    }
-
-    .ticket__perf::after {
-      right: -28px;
-    }
-
-    .ticket__body {
+    /* Cuadrícula de campos de aviación */
+    .grid-fields {
       display: grid;
-      gap: 20px;
-      padding: 18px 22px 6px;
-    }
-
-    .ticket__fields {
-      display: grid;
-      gap: 12px;
-      align-content: start;
+      grid-template-columns: 1.65fr 0.9fr 0.95fr 0.9fr;
+      gap: 10px 14px;
     }
 
     .field {
-      display: grid;
-      gap: 3px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
     .field__label {
-      font-family: var(--font-sans);
-      font-size: 0.58rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      font-size: 0.54rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
 
-    .field__value {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
+    .field__val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
       color: var(--ink);
-    }
-
-    .ticket__qr {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 18px 16px;
-      border: 1px solid var(--sky-border);
-      border-radius: 20px;
-      background: var(--sky-soft);
-      text-align: center;
-    }
-
-    .qr-box {
-      display: grid;
-      place-items: center;
-      width: min(100%, 196px);
-      aspect-ratio: 1;
-      padding: 10px;
-      border: 1px dashed var(--sky-border);
-      border-radius: 16px;
-      background: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(29, 29, 31, 0.06);
-      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-    }
-
-    .qr-box.is-dragover {
-      border-color: var(--sky-deep);
-      box-shadow: 0 0 0 4px rgba(122, 180, 230, 0.16);
-    }
-
-    #qr-img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .qr-fallback {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--ink-soft);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      line-height: 1.4;
-    }
-
-    .qr-fallback__icon {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
-    }
-
-    .qr-label {
-      margin: 4px 0 0;
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .ticket-url {
-      margin: 0;
-      max-width: 100%;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      line-height: 1.4;
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-
-    .qr-note {
-      margin: 2px 0 0;
-      padding: 8px 10px;
-      border-left: 2px solid var(--rose);
-      border-radius: 0 8px 8px 0;
-      background: rgba(255, 255, 255, 0.62);
-      color: var(--ink-soft);
-      font-size: 0.66rem;
-      font-weight: 400;
-      line-height: 1.45;
-      text-align: left;
-    }
-
-    .ticket__line {
-      padding: 12px 22px 4px;
-    }
-
-    .handwritten {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 4.6vw, 1.36rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      color: var(--ink-soft);
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .ticket__foot {
+    body[data-size="compact"] .field__val {
+      font-size: 0.75rem;
+    }
+
+    .field__val--accent {
+      color: var(--navy);
+      font-size: 0.94rem;
+    }
+
+    .field__val--highlight {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--rose-pale);
+      color: #8E3F5E;
+      border: 1px solid rgba(217, 137, 168, 0.34);
+    }
+
+    .field__val--sky {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--sky-pale);
+      color: #245787;
+      border: 1px solid rgba(122, 180, 230, 0.36);
+    }
+
+    /* Franja de sellos / ciudades visitadas */
+    .stamps-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 12px;
-      padding: 12px 22px 20px;
-      border-top: 1px dashed var(--hairline);
-      margin-top: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(20, 34, 56, 0.035);
+      border: 1px solid rgba(20, 34, 56, 0.06);
+    }
+
+    .stamps-row__label {
+      font-size: 0.54rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
-    @media (min-width: 720px) {
-      .config__grid {
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-        align-items: end;
-      }
-
-      .config__actions {
-        grid-column: 1 / -1;
-      }
-
-      .ticket__head {
-        padding: 36px 28px 20px;
-      }
-
-      .ticket__body {
-        grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.9fr);
-        align-items: start;
-        gap: 28px;
-        padding: 22px 28px 6px;
-      }
-
-      .ticket__line {
-        padding: 14px 28px 4px;
-      }
-
-      .ticket__foot {
-        padding: 12px 28px 22px;
-      }
+    .stamps-row__cities {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.58rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* ---------- Impresión limpia ---------- */
+    /* Pie con código de barras real BCBP + clave */
+    .main-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 4px;
+    }
 
+    .barcode-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .barcode-svg {
+      display: block;
+      width: 100%;
+      max-width: 315px;
+      height: 26px;
+      color: var(--navy);
+    }
+
+    .barcode-serial {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.52rem;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .pin-chip__val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px dashed rgba(20, 34, 56, 0.28);
+      background: rgba(255, 255, 255, 0.85);
+      min-width: 112px;
+      text-align: center;
+    }
+
+    /* ---------- Talón derecho desprendible (QR) ---------- */
+    .stub-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px 12px;
+      gap: 8px;
+      text-align: center;
+    }
+
+    body[data-size="compact"] .stub-body {
+      padding: 10px 12px 10px;
+      gap: 6px;
+    }
+
+    .stub-mini {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .stub-mini span:last-child {
+      color: #8E3F5E;
+    }
+
+    .qr-box {
+      padding: 8px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(20, 34, 56, 0.08);
+    }
+
+    .qr-box img {
+      display: block;
+      width: 142px;
+      height: 142px;
+      object-fit: contain;
+    }
+
+    body[data-size="compact"] .qr-box img {
+      width: 122px;
+      height: 122px;
+    }
+
+    .stub-scan {
+      margin: 0;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .stub-url {
+      margin: -4px 0 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.54rem;
+      color: var(--ink-soft);
+      word-break: break-all;
+    }
+
+    .stub-seq {
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.54rem;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- Impresión y PDF ---------- */
     @media print {
       @page {
-        size: A4 portrait;
+        size: A4 landscape;
         margin: 12mm;
       }
 
-      html,
       body {
         background: #FFFFFF !important;
-      }
-
-      body {
         padding: 0;
-        margin: 0;
-        font-size: 12pt;
+        min-height: auto;
+        justify-content: center;
       }
 
       .no-print {
@@ -582,342 +662,259 @@
       }
 
       .stage {
-        display: block;
-      }
-
-      .ticket {
-        width: 100%;
-        max-width: none;
-        margin: 0;
-        border: 1pt solid #1D1D1F;
-        border-radius: 4mm;
-        background: #FFFFFF !important;
-        box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .ticket::before {
-        background: linear-gradient(90deg, #7AB4E6, #D989A8) !important;
-        opacity: 0.55;
-      }
-
-      .ticket *,
-      .ticket *::before,
-      .ticket *::after {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .ticket__head {
-        padding: 8mm 7mm 4mm;
-      }
-
-      .ticket__body {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-        gap: 6mm;
-        padding: 5mm 7mm 2mm;
-      }
-
-      .ticket__perf {
-        margin: 0 7mm;
-      }
-
-      .ticket__perf::before,
-      .ticket__perf::after {
-        display: none;
-      }
-
-      .ticket__line {
-        padding: 3mm 7mm 1mm;
-      }
-
-      .ticket__foot {
-        padding: 3mm 7mm 5mm;
-        margin-top: 3mm;
-      }
-
-      .qr-box {
-        width: 46mm;
-        max-width: 100%;
-        border-color: rgba(29, 29, 31, 0.35);
-        box-shadow: none;
-      }
-
-      .ticket__stamp {
-        width: 22mm;
-        height: 22mm;
-        font-size: 8pt;
-        box-shadow: none;
-      }
-
-      .handwritten {
-        white-space: normal;
         overflow: visible;
-        text-overflow: clip;
+        padding: 0;
+      }
+
+      .boarding-pass {
+        width: 204mm !important;
+        min-width: 204mm !important;
+        min-height: 82mm !important;
+        box-shadow: none !important;
+        border: 0.4mm solid rgba(20, 34, 56, 0.25);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body[data-size="compact"] .boarding-pass {
+        width: 152mm !important;
+        min-width: 152mm !important;
+        min-height: 66mm !important;
+        grid-template-columns: 1fr 44mm !important;
+      }
+
+      body[data-size="compact"] .qr-box img {
+        width: 30mm !important;
+        height: 30mm !important;
+      }
+
+      .pass-stub::before,
+      .pass-stub::after {
+        background: #FFFFFF !important;
+        box-shadow: inset 0 0 0 0.4mm rgba(20, 34, 56, 0.25);
       }
     }
   </style>
 </head>
-<body>
+<body data-size="standard">
 
-  <header class="config no-print" aria-labelledby="config-title">
-    <div class="config__head">
-      <h1 id="config-title" class="config__title">Preparar el billete de embarque</h1>
-      <p class="config__lead">Pega la URL final de GitHub Pages y usa tu QR local (<code>./assets/qr.png</code>) o arrastra una imagen QR. Nada se genera con servicios externos.</p>
+  <aside class="controls no-print" aria-label="Opciones del billete">
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="pass-input">Clave impresa en el billete (opcional · solo en tu navegador)</label>
+      <input id="pass-input" class="ctrl-input" type="text" autocomplete="off" spellcheck="false" placeholder="Vacío para escribirla a mano">
     </div>
 
-    <div class="config__grid">
-      <div class="config__field">
-        <label class="config__label" for="site-url">URL final de la web</label>
-        <input id="site-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://pablovalle.github.io/80-veranos/" value="https://pablovalle.github.io/80-veranos/">
-      </div>
-
-      <div class="config__field">
-        <span class="config__label">Imagen QR local</span>
-        <div class="config__actions">
-          <input id="qr-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/*">
-          <label for="qr-file" class="btn btn--ghost">Elegir imagen QR…</label>
-          <button id="qr-reset-btn" class="btn btn--ghost" type="button">Usar ./assets/qr.png</button>
-          <button id="print-btn" class="btn btn--primary" type="button">Imprimir</button>
-        </div>
+    <div class="ctrl-group" style="flex: 0 0 auto;">
+      <span class="ctrl-label">Tamaño de impresión / PDF</span>
+      <div class="size-seg" role="group" aria-label="Tamaño del billete">
+        <button id="size-standard" class="size-btn is-active" type="button" aria-pressed="true">Real (20 × 8 cm)</button>
+        <button id="size-compact" class="size-btn" type="button" aria-pressed="false">Pequeño (15 × 6,5 cm)</button>
       </div>
     </div>
 
-    <p id="qr-status" class="config__status" role="status" aria-live="polite">Arrastra una imagen QR al recuadro del billete o elige un archivo.</p>
-  </header>
+    <button id="print-btn" class="btn-print" type="button">
+      <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 7V3h10v4M5 14H3a1 1 0 0 1-1-1V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-2"/>
+        <rect x="5" y="12" width="10" height="5" rx="1"/>
+      </svg>
+      <span>Guardar PDF / Imprimir</span>
+    </button>
+
+    <p class="ctrl-note">Consejo al guardar PDF o imprimir: activa <strong>«Gráficos de fondo»</strong> y orientación <strong>Horizontal</strong> para que salga idéntico a un billete real.</p>
+  </aside>
 
   <main class="stage">
-    <article class="ticket" aria-label="Billete de embarque 80V">
-      <header class="ticket__head">
-        <div>
-          <p class="ticket__overline">La vuelta al mundo en 80 veranos juntos</p>
-          <h1 class="ticket__flight">VUELO 80V</h1>
-          <p class="ticket__tagline">8 destinos · 2025–2026</p>
-        </div>
-        <div class="ticket__stamp" aria-hidden="true">2ª<br>Navidad</div>
-      </header>
+    <article class="boarding-pass" aria-label="Tarjeta de embarque vuelo EP 080 Esther y Pablo">
 
-      <div class="ticket__perf" aria-hidden="true"></div>
+      <!-- SECCIÓN PRINCIPAL -->
+      <section class="pass-main">
+        <header class="pass-band">
+          <div class="airline">
+            <span class="airline__logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/>
+              </svg>
+            </span>
+            <span class="airline__name">80 Veranos Air</span>
+          </div>
+          <div class="band-right">
+            <span class="band-type">Boarding Pass</span>
+            <span class="cabin-pill">First Class</span>
+          </div>
+        </header>
 
-      <div class="ticket__body">
-        <div class="ticket__fields">
-          <div class="field">
-            <span class="field__label">Pasajeros</span>
-            <span class="field__value">nosotros dos</span>
-          </div>
-          <div class="field">
-            <span class="field__label">Origen</span>
-            <span class="field__value">casi 2 años juntos</span>
-          </div>
-          <div class="field">
-            <span class="field__label">Destino</span>
-            <span class="field__value">próximo verano por decidir</span>
-          </div>
-          <div class="field">
-            <span class="field__label">Embarque</span>
-            <span class="field__value">2ª Navidad</span>
-          </div>
-          <div class="field">
-            <span class="field__label">Asiento</span>
-            <span class="field__value">a tu lado</span>
-          </div>
-        </div>
+        <div class="main-body">
+          <!-- Ruta IATA -->
+          <div class="route-row">
+            <div class="iata">
+              <span class="iata__code">E&amp;P</span>
+              <span class="iata__city">Esther &amp; Pablo</span>
+              <span class="iata__sub">DESDE 26 MAR 2025</span>
+            </div>
 
-        <div class="ticket__qr">
-          <div id="qr-box" class="qr-box" title="Arrastra aquí tu imagen QR">
-            <img id="qr-img" src="./assets/qr.png" alt="Código QR para abrir La vuelta al mundo en 80 veranos juntos" width="220" height="220">
-            <div id="qr-fallback" class="qr-fallback" hidden>
-              <span class="qr-fallback__icon" aria-hidden="true">QR</span>
-              <span>Añade <code>assets/qr.png</code> o arrastra aquí una imagen QR</span>
+            <div class="flight-arc" aria-hidden="true">
+              <div class="flight-arc__track">
+                <span class="flight-arc__dot"></span>
+                <span class="flight-arc__line"></span>
+                <svg class="flight-arc__plane" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(90 12 12)"/>
+                </svg>
+                <span class="flight-arc__line"></span>
+                <span class="flight-arc__dot"></span>
+              </div>
+              <span class="flight-arc__meta">VUELO EP 080 · SIN ESCALAS · ∞ VERANOS</span>
+            </div>
+
+            <div class="iata iata--right">
+              <span class="iata__code">80V</span>
+              <span class="iata__city">Próximo verano</span>
+              <span class="iata__sub">DESTINO POR ELEGIR</span>
             </div>
           </div>
-          <p class="qr-label">Escanea para abrir el atlas</p>
-          <p id="ticket-url" class="ticket-url">https://pablovalle.github.io/80-veranos/</p>
-          <p class="qr-note">Nota: la contraseña no va en el QR; te la doy en persona.</p>
+
+          <!-- Datos de vuelo -->
+          <div class="grid-fields">
+            <div class="field">
+              <span class="field__label">Passenger / Pasajera</span>
+              <span class="field__val field__val--accent">ESTHER (CON PABLO)</span>
+            </div>
+            <div class="field">
+              <span class="field__label">Flight / Vuelo</span>
+              <span class="field__val">EP 080</span>
+            </div>
+            <div class="field">
+              <span class="field__label">Date / Fecha</span>
+              <span class="field__val">25 DEC 26</span>
+            </div>
+            <div class="field">
+              <span class="field__label">Seat / Asiento</span>
+              <span class="field__val field__val--highlight">1A · CONTIGO</span>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Edition / Edición</span>
+              <span class="field__val">2ª NAVIDAD JUNTOS</span>
+            </div>
+            <div class="field">
+              <span class="field__label">Gate / Puerta</span>
+              <span class="field__val">25D</span>
+            </div>
+            <div class="field">
+              <span class="field__label">Boarding / Embarque</span>
+              <span class="field__val field__val--sky">PRIORITARIO</span>
+            </div>
+            <div class="field">
+              <span class="field__label">Valid / Validez</span>
+              <span class="field__val">SIN CADUCIDAD</span>
+            </div>
+          </div>
+
+          <!-- Destinos ya sellados -->
+          <div class="stamps-row">
+            <span class="stamps-row__label">Sellados (08/80)</span>
+            <span class="stamps-row__cities">PEÑÍSCOLA · SALOU · ROMA · NÁPOLES · PARÍS · SUANCES · ASTURIAS · TENERIFE</span>
+          </div>
+
+          <!-- Código de barras BCBP + clave -->
+          <footer class="main-foot">
+            <div class="barcode-block">
+              <svg class="barcode-svg" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="currentColor">
+                  <rect x="0" y="0" width="3" height="28"/><rect x="5" y="0" width="1.5" height="28"/><rect x="8" y="0" width="4" height="28"/>
+                  <rect x="14" y="0" width="1.5" height="28"/><rect x="18" y="0" width="2.5" height="28"/><rect x="22" y="0" width="1.5" height="28"/>
+                  <rect x="26" y="0" width="4.5" height="28"/><rect x="33" y="0" width="2" height="28"/><rect x="37" y="0" width="1.5" height="28"/>
+                  <rect x="41" y="0" width="3.5" height="28"/><rect x="47" y="0" width="1.5" height="28"/><rect x="50" y="0" width="2.5" height="28"/>
+                  <rect x="55" y="0" width="4" height="28"/><rect x="61" y="0" width="1.5" height="28"/><rect x="65" y="0" width="3" height="28"/>
+                  <rect x="70" y="0" width="1.5" height="28"/><rect x="74" y="0" width="2" height="28"/><rect x="78" y="0" width="4.5" height="28"/>
+                  <rect x="85" y="0" width="1.5" height="28"/><rect x="89" y="0" width="3" height="28"/><rect x="94" y="0" width="2" height="28"/>
+                  <rect x="98" y="0" width="1.5" height="28"/><rect x="102" y="0" width="4" height="28"/><rect x="108" y="0" width="2" height="28"/>
+                  <rect x="112" y="0" width="1.5" height="28"/><rect x="116" y="0" width="3.5" height="28"/><rect x="122" y="0" width="1.5" height="28"/>
+                  <rect x="126" y="0" width="2.5" height="28"/><rect x="131" y="0" width="4" height="28"/><rect x="137" y="0" width="1.5" height="28"/>
+                  <rect x="141" y="0" width="2" height="28"/><rect x="145" y="0" width="3.5" height="28"/><rect x="151" y="0" width="1.5" height="28"/>
+                  <rect x="155" y="0" width="4.5" height="28"/><rect x="162" y="0" width="2" height="28"/><rect x="166" y="0" width="1.5" height="28"/>
+                  <rect x="170" y="0" width="3" height="28"/><rect x="175" y="0" width="2.5" height="28"/><rect x="180" y="0" width="1.5" height="28"/>
+                  <rect x="184" y="0" width="4" height="28"/><rect x="190" y="0" width="1.5" height="28"/><rect x="194" y="0" width="3" height="28"/>
+                  <rect x="199" y="0" width="2" height="28"/><rect x="203" y="0" width="1.5" height="28"/><rect x="207" y="0" width="4.5" height="28"/>
+                  <rect x="214" y="0" width="1.5" height="28"/><rect x="218" y="0" width="2.5" height="28"/><rect x="223" y="0" width="3.5" height="28"/>
+                  <rect x="229" y="0" width="1.5" height="28"/><rect x="233" y="0" width="2" height="28"/><rect x="237" y="0" width="4" height="28"/>
+                  <rect x="243" y="0" width="1.5" height="28"/><rect x="247" y="0" width="3" height="28"/><rect x="252" y="0" width="2" height="28"/>
+                  <rect x="256" y="0" width="4.5" height="28"/><rect x="263" y="0" width="1.5" height="28"/><rect x="267" y="0" width="2.5" height="28"/>
+                  <rect x="272" y="0" width="3" height="28"/><rect x="277" y="0" width="1.5" height="28"/><rect x="281" y="0" width="4" height="28"/>
+                  <rect x="287" y="0" width="2" height="28"/><rect x="291" y="0" width="1.5" height="28"/><rect x="295" y="0" width="3.5" height="28"/>
+                  <rect x="301" y="0" width="1.5" height="28"/><rect x="305" y="0" width="2.5" height="28"/><rect x="310" y="0" width="4" height="28"/>
+                  <rect x="316" y="0" width="3" height="28"/>
+                </g>
+              </svg>
+              <span class="barcode-serial">M1ESTHER/PABLO        E80V26  EP 0080 359F001A0001 100 · NO TRANSFERIBLE</span>
+            </div>
+
+            <div class="pin-chip">
+              <span class="field__label">Access Key / Clave</span>
+              <span id="pin-display" class="pin-chip__val">________________</span>
+            </div>
+          </footer>
         </div>
-      </div>
+      </section>
 
-      <div class="ticket__line">
-        <p class="handwritten">Próximo verano: ______________________</p>
-      </div>
+      <!-- TALÓN DESPRENDIBLE CON QR -->
+      <aside class="pass-stub" aria-label="Talón de embarque con código QR">
+        <header class="pass-band">
+          <span class="airline__name" style="font-size: 0.9rem;">EP 080</span>
+          <span class="band-type">SEAT 1A</span>
+        </header>
 
-      <footer class="ticket__foot">
-        <span>Esther &amp; Pablo · 80V · 2ª Navidad</span>
-        <span>Asiento: a tu lado</span>
-      </footer>
+        <div class="stub-body">
+          <div class="stub-mini">
+            <span>E&amp;P → 80V</span>
+            <span>25 DEC 26</span>
+          </div>
+
+          <div class="qr-box">
+            <img src="./assets/qr.png" alt="Código QR de embarque hacia La vuelta al mundo en 80 veranos juntos" width="600" height="600">
+          </div>
+
+          <p class="stub-scan">Escanea para embarcar</p>
+          <p class="stub-url">pablovalle.github.io/80-veranos</p>
+
+          <div class="stub-seq">
+            <span>SEQ 001</span>
+            <span>GATE 25D</span>
+            <span>2ª NAV</span>
+          </div>
+        </div>
+      </aside>
+
     </article>
   </main>
 
   <script>
     (function () {
       'use strict';
+      var passInput = document.getElementById('pass-input');
+      var pinDisplay = document.getElementById('pin-display');
+      var btnStandard = document.getElementById('size-standard');
+      var btnCompact = document.getElementById('size-compact');
+      var btnPrint = document.getElementById('print-btn');
 
-      var DEFAULT_QR = './assets/qr.png';
-      var DEFAULT_URL = 'https://pablovalle.github.io/80-veranos/';
-      var STORAGE_KEY = '80veranos:billete-url';
-
-      var urlInput = document.getElementById('site-url');
-      var ticketUrl = document.getElementById('ticket-url');
-      var qrBox = document.getElementById('qr-box');
-      var qrImg = document.getElementById('qr-img');
-      var qrFallback = document.getElementById('qr-fallback');
-      var qrFile = document.getElementById('qr-file');
-      var qrReset = document.getElementById('qr-reset-btn');
-      var printBtn = document.getElementById('print-btn');
-      var status = document.getElementById('qr-status');
-
-      function setStatus(message) {
-        if (status) status.textContent = message;
-      }
-
-      function displayUrl() {
-        var value = (urlInput.value || '').trim();
-        ticketUrl.textContent = value || DEFAULT_URL;
-      }
-
-      function saveUrl() {
-        try {
-          localStorage.setItem(STORAGE_KEY, (urlInput.value || '').trim());
-        } catch (error) {
-          /* almacenamiento no disponible */
-        }
-      }
-
-      function initUrl() {
-        var saved = '';
-        try {
-          saved = localStorage.getItem(STORAGE_KEY) || '';
-        } catch (error) {
-          saved = '';
-        }
-        if (saved) {
-          urlInput.value = saved;
-        } else if (/^https?:$/.test(window.location.protocol)) {
-          urlInput.value = new URL('./', window.location.href).href;
-        }
-        displayUrl();
-      }
-
-      urlInput.addEventListener('input', function () {
-        displayUrl();
-        saveUrl();
-      });
-
-      function showFallback() {
-        qrImg.hidden = true;
-        qrFallback.hidden = false;
-      }
-
-      function showQrImage() {
-        qrImg.hidden = false;
-        qrFallback.hidden = true;
-      }
-
-      qrImg.addEventListener('load', function () {
-        if (qrImg.getAttribute('src')) {
-          showQrImage();
-          if (qrImg.getAttribute('data-source') === 'file') {
-            setStatus('QR cargado desde tu dispositivo.');
-          } else {
-            setStatus('Usando ./assets/qr.png.');
-          }
-        }
-      });
-
-      qrImg.addEventListener('error', function () {
-        if (qrImg.getAttribute('src')) {
-          showFallback();
-          setStatus('No se encontró ./assets/qr.png. Elige o arrastra una imagen QR local.');
-        }
-      });
-
-      if (qrImg.complete && qrImg.naturalWidth === 0 && qrImg.getAttribute('src')) {
-        showFallback();
-        setStatus('No se encontró ./assets/qr.png. Elige o arrastra una imagen QR local.');
-      }
-
-      qrImg.setAttribute('data-source', 'local');
-
-      function loadQrFile(file) {
-        if (!file) return;
-        if (!/^image\//.test(file.type)) {
-          setStatus('Ese archivo no es una imagen. Prueba con un PNG o JPG del QR.');
-          return;
-        }
-        var reader = new FileReader();
-        reader.onload = function () {
-          qrImg.setAttribute('data-source', 'file');
-          showQrImage();
-          qrImg.removeAttribute('hidden');
-          qrFallback.hidden = true;
-          qrImg.src = String(reader.result);
-          setStatus('QR cargado desde tu dispositivo (' + (file.name || 'imagen') + ').');
-        };
-        reader.onerror = function () {
-          setStatus('No se pudo leer la imagen. Inténtalo de nuevo.');
-        };
-        reader.readAsDataURL(file);
-      }
-
-      qrFile.addEventListener('change', function () {
-        if (qrFile.files && qrFile.files[0]) {
-          loadQrFile(qrFile.files[0]);
-        }
-      });
-
-      qrReset.addEventListener('click', function () {
-        qrFile.value = '';
-        qrImg.setAttribute('data-source', 'local');
-        showQrImage();
-        qrImg.src = DEFAULT_QR;
-        setStatus('Usando ./assets/qr.png.');
-      });
-
-      ['dragenter', 'dragover'].forEach(function (type) {
-        qrBox.addEventListener(type, function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          qrBox.classList.add('is-dragover');
+      if (passInput && pinDisplay) {
+        passInput.addEventListener('input', function () {
+          var v = passInput.value.trim();
+          pinDisplay.textContent = v || '________________';
         });
-      });
+      }
 
-      ['dragleave', 'dragend'].forEach(function (type) {
-        qrBox.addEventListener(type, function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          qrBox.classList.remove('is-dragover');
-        });
-      });
+      function setSize(mode) {
+        document.body.setAttribute('data-size', mode);
+        var isCompact = mode === 'compact';
+        btnStandard.classList.toggle('is-active', !isCompact);
+        btnStandard.setAttribute('aria-pressed', String(!isCompact));
+        btnCompact.classList.toggle('is-active', isCompact);
+        btnCompact.setAttribute('aria-pressed', String(isCompact));
+      }
 
-      qrBox.addEventListener('drop', function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        qrBox.classList.remove('is-dragover');
-        var files = event.dataTransfer && event.dataTransfer.files;
-        if (files && files.length) {
-          loadQrFile(files[0]);
-        }
-      });
-
-      window.addEventListener('dragover', function (event) {
-        event.preventDefault();
-      });
-
-      window.addEventListener('drop', function (event) {
-        event.preventDefault();
-      });
-
-      printBtn.addEventListener('click', function () {
-        window.print();
-      });
-
-      initUrl();
+      btnStandard.addEventListener('click', function () { setSize('standard'); });
+      btnCompact.addEventListener('click', function () { setSize('compact'); });
+      btnPrint.addEventListener('click', function () { window.print(); });
     })();
   </script>
 </body>
