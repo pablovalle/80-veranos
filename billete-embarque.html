@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFD">
+  <title>Billete de embarque 80V · La vuelta al mundo en 80 veranos juntos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <style>
+    :root {
+      --page: #FAFBFD;
+      --surface: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.80);
+      --ink: #1D1D1F;
+      --ink-soft: #6E6E73;
+      --ink-muted: #86868B;
+      --hairline: rgba(29, 29, 31, 0.08);
+      --hairline-strong: rgba(29, 29, 31, 0.14);
+      --rose: #E5789D;
+      --rose-deep: #C44C77;
+      --rose-soft: #FDECF2;
+      --rose-border: rgba(229, 120, 157, 0.28);
+      --sky: #5BA8EB;
+      --sky-deep: #2573BC;
+      --sky-soft: #EAF4FE;
+      --sky-border: rgba(91, 168, 235, 0.30);
+      --lavender: #847DD6;
+      --lavender-soft: #F1EFFD;
+      --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --radius-pill: 980px;
+      --radius-card: 22px;
+      --ease: cubic-bezier(.28, .11, .32, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        calc(18px + var(--safe-top))
+        calc(14px + var(--safe-right))
+        calc(40px + var(--safe-bottom))
+        calc(14px + var(--safe-left));
+      background:
+        radial-gradient(58% 48% at 10% 6%, rgba(135, 196, 248, 0.24), rgba(135, 196, 248, 0) 70%),
+        radial-gradient(60% 52% at 92% 92%, rgba(244, 169, 196, 0.24), rgba(244, 169, 196, 0) 72%),
+        var(--page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: -0.012em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sky-deep);
+      outline-offset: 3px;
+    }
+
+    code {
+      padding: 1px 5px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      background: var(--sky-soft);
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      color: var(--sky-deep);
+    }
+
+    /* ---------- Panel de configuración (no se imprime) ---------- */
+
+    .config {
+      width: min(100%, 860px);
+      margin: 0 auto 20px;
+      padding: 20px 20px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-card);
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.04), 0 12px 32px rgba(29, 29, 31, 0.07);
+    }
+
+    .config__head {
+      margin-bottom: 16px;
+    }
+
+    .config__title {
+      margin: 0 0 5px;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .config__lead {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .config__grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .config__field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .config__label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    #site-url {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      color: var(--ink);
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    #site-url:focus {
+      border-color: var(--sky);
+      background: #FFFFFF;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(91, 168, 235, 0.16);
+    }
+
+    .config__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn--primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px rgba(29, 29, 31, 0.16);
+    }
+
+    .btn--primary:hover {
+      background: #2C2C2F;
+      border-color: #2C2C2F;
+      transform: translateY(-1px);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn--ghost:hover {
+      background: #FFFFFF;
+      border-color: rgba(29, 29, 31, 0.22);
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .file-input:focus-visible + label {
+      outline: 2px solid var(--sky-deep);
+      outline-offset: 3px;
+    }
+
+    .config__status {
+      min-height: 1.3em;
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- Billete tipo Apple Wallet ---------- */
+
+    .stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .ticket {
+      position: relative;
+      width: min(100%, 860px);
+      border: 1px solid rgba(29, 29, 31, 0.10);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.04), 0 18px 48px rgba(29, 29, 31, 0.10);
+      overflow: hidden;
+    }
+
+    .ticket::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sky), var(--rose));
+    }
+
+    .ticket__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 30px 22px 18px;
+    }
+
+    .ticket__overline {
+      margin: 0 0 10px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .ticket__flight {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 10vw, 3.5rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .ticket__tagline {
+      margin: 12px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticket__stamp {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      background: linear-gradient(140deg, var(--sky-soft), var(--rose-soft));
+      box-shadow: 0 8px 20px rgba(29, 29, 31, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      color: var(--rose-deep);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .ticket__perf {
+      position: relative;
+      height: 0;
+      margin: 0 20px;
+      border-top: 1px dashed var(--hairline-strong);
+    }
+
+    .ticket__perf::before,
+    .ticket__perf::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--page);
+      border: 1px solid rgba(29, 29, 31, 0.10);
+    }
+
+    .ticket__perf::before {
+      left: -28px;
+    }
+
+    .ticket__perf::after {
+      right: -28px;
+    }
+
+    .ticket__body {
+      display: grid;
+      gap: 20px;
+      padding: 18px 22px 6px;
+    }
+
+    .ticket__fields {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .field {
+      display: grid;
+      gap: 3px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .field__label {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .field__value {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .ticket__qr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      background: linear-gradient(150deg, rgba(234, 244, 254, 0.72), rgba(253, 236, 242, 0.72));
+      text-align: center;
+    }
+
+    .qr-box {
+      display: grid;
+      place-items: center;
+      width: min(100%, 196px);
+      aspect-ratio: 1;
+      padding: 10px;
+      border: 1px dashed var(--sky-border);
+      border-radius: 16px;
+      background: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(29, 29, 31, 0.06);
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .qr-box.is-dragover {
+      border-color: var(--sky-deep);
+      box-shadow: 0 0 0 4px rgba(91, 168, 235, 0.16);
+    }
+
+    #qr-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .qr-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .qr-fallback__icon {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+
+    .qr-label {
+      margin: 4px 0 0;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .ticket-url {
+      margin: 0;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      line-height: 1.4;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .qr-note {
+      margin: 2px 0 0;
+      padding: 8px 10px;
+      border-left: 2px solid var(--rose);
+      border-radius: 0 8px 8px 0;
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--ink-soft);
+      font-size: 0.66rem;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .ticket__line {
+      padding: 12px 22px 4px;
+    }
+
+    .handwritten {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 4.6vw, 1.36rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticket__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 12px 22px 20px;
+      border-top: 1px dashed var(--hairline);
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 720px) {
+      .config__grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: end;
+      }
+
+      .config__actions {
+        grid-column: 1 / -1;
+      }
+
+      .ticket__head {
+        padding: 36px 28px 20px;
+      }
+
+      .ticket__body {
+        grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.9fr);
+        align-items: start;
+        gap: 28px;
+        padding: 22px 28px 6px;
+      }
+
+      .ticket__line {
+        padding: 14px 28px 4px;
+      }
+
+      .ticket__foot {
+        padding: 12px 28px 22px;
+      }
+    }
+
+    /* ---------- Impresión limpia ---------- */
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      html,
+      body {
+        background: #FFFFFF !important;
+      }
+
+      body {
+        padding: 0;
+        margin: 0;
+        font-size: 12pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .stage {
+        display: block;
+      }
+
+      .ticket {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        border: 1pt solid #1D1D1F;
+        border-radius: 4mm;
+        background: #FFFFFF !important;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .ticket::before {
+        background: linear-gradient(90deg, #5BA8EB, #E5789D) !important;
+      }
+
+      .ticket *,
+      .ticket *::before,
+      .ticket *::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .ticket__head {
+        padding: 8mm 7mm 4mm;
+      }
+
+      .ticket__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+        gap: 6mm;
+        padding: 5mm 7mm 2mm;
+      }
+
+      .ticket__perf {
+        margin: 0 7mm;
+      }
+
+      .ticket__perf::before,
+      .ticket__perf::after {
+        display: none;
+      }
+
+      .ticket__line {
+        padding: 3mm 7mm 1mm;
+      }
+
+      .ticket__foot {
+        padding: 3mm 7mm 5mm;
+        margin-top: 3mm;
+      }
+
+      .qr-box {
+        width: 46mm;
+        max-width: 100%;
+        border-color: rgba(29, 29, 31, 0.35);
+        box-shadow: none;
+      }
+
+      .ticket__stamp {
+        width: 22mm;
+        height: 22mm;
+        font-size: 8pt;
+        box-shadow: none;
+      }
+
+      .handwritten {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="config no-print" aria-labelledby="config-title">
+    <div class="config__head">
+      <h1 id="config-title" class="config__title">Preparar el billete de embarque</h1>
+      <p class="config__lead">Pega la URL final de GitHub Pages y usa tu QR local (<code>./assets/qr.png</code>) o arrastra una imagen QR. Nada se genera con servicios externos.</p>
+    </div>
+
+    <div class="config__grid">
+      <div class="config__field">
+        <label class="config__label" for="site-url">URL final de la web</label>
+        <input id="site-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://pablovalle.github.io/80-veranos/" value="https://pablovalle.github.io/80-veranos/">
+      </div>
+
+      <div class="config__field">
+        <span class="config__label">Imagen QR local</span>
+        <div class="config__actions">
+          <input id="qr-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/*">
+          <label for="qr-file" class="btn btn--ghost">Elegir imagen QR…</label>
+          <button id="qr-reset-btn" class="btn btn--ghost" type="button">Usar ./assets/qr.png</button>
+          <button id="print-btn" class="btn btn--primary" type="button">Imprimir</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="qr-status" class="config__status" role="status" aria-live="polite">Arrastra una imagen QR al recuadro del billete o elige un archivo.</p>
+  </header>
+
+  <main class="stage">
+    <article class="ticket" aria-label="Billete de embarque 80V">
+      <header class="ticket__head">
+        <div>
+          <p class="ticket__overline">La vuelta al mundo en 80 veranos juntos</p>
+          <h1 class="ticket__flight">VUELO 80V</h1>
+          <p class="ticket__tagline">8 destinos · 2025–2026</p>
+        </div>
+        <div class="ticket__stamp" aria-hidden="true">2ª<br>Navidad</div>
+      </header>
+
+      <div class="ticket__perf" aria-hidden="true"></div>
+
+      <div class="ticket__body">
+        <div class="ticket__fields">
+          <div class="field">
+            <span class="field__label">Pasajeros</span>
+            <span class="field__value">nosotros dos</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Origen</span>
+            <span class="field__value">casi 2 años juntos</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Destino</span>
+            <span class="field__value">próximo verano por decidir</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Embarque</span>
+            <span class="field__value">2ª Navidad</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Asiento</span>
+            <span class="field__value">a tu lado</span>
+          </div>
+        </div>
+
+        <div class="ticket__qr">
+          <div id="qr-box" class="qr-box" title="Arrastra aquí tu imagen QR">
+            <img id="qr-img" src="./assets/qr.png" alt="Código QR para abrir La vuelta al mundo en 80 veranos juntos" width="220" height="220">
+            <div id="qr-fallback" class="qr-fallback" hidden>
+              <span class="qr-fallback__icon" aria-hidden="true">QR</span>
+              <span>Añade <code>assets/qr.png</code> o arrastra aquí una imagen QR</span>
+            </div>
+          </div>
+          <p class="qr-label">Escanea para abrir el atlas</p>
+          <p id="ticket-url" class="ticket-url">https://pablovalle.github.io/80-veranos/</p>
+          <p class="qr-note">Nota: la contraseña no va en el QR; te la doy en persona.</p>
+        </div>
+      </div>
+
+      <div class="ticket__line">
+        <p class="handwritten">Próximo verano: ______________________</p>
+      </div>
+
+      <footer class="ticket__foot">
+        <span>KAIXO · 80V · 2ª Navidad</span>
+        <span>Asiento: a tu lado</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULT_QR = './assets/qr.png';
+      var DEFAULT_URL = 'https://pablovalle.github.io/80-veranos/';
+      var STORAGE_KEY = '80veranos:billete-url';
+
+      var urlInput = document.getElementById('site-url');
+      var ticketUrl = document.getElementById('ticket-url');
+      var qrBox = document.getElementById('qr-box');
+      var qrImg = document.getElementById('qr-img');
+      var qrFallback = document.getElementById('qr-fallback');
+      var qrFile = document.getElementById('qr-file');
+      var qrReset = document.getElementById('qr-reset-btn');
+      var printBtn = document.getElementById('print-btn');
+      var status = document.getElementById('qr-status');
+
+      function setStatus(message) {
+        if (status) status.textContent = message;
+      }
+
+      function displayUrl() {
+        var value = (urlInput.value || '').trim();
+        ticketUrl.textContent = value || DEFAULT_URL;
+      }
+
+      function saveUrl() {
+        try {
+          localStorage.setItem(STORAGE_KEY, (urlInput.value || '').trim());
+        } catch (error) {
+          /* almacenamiento no disponible */
+        }
+      }
+
+      function initUrl() {
+        var saved = '';
+        try {
+          saved = localStorage.getItem(STORAGE_KEY) || '';
+        } catch (error) {
+          saved = '';
+        }
+        if (saved) {
+          urlInput.value = saved;
+        } else if (/^https?:$/.test(window.location.protocol)) {
+          urlInput.value = new URL('./', window.location.href).href;
+        }
+        displayUrl();
+      }
+
+      urlInput.addEventListener('input', function () {
+        displayUrl();
+        saveUrl();
+      });
+
+      function showFallback() {
+        qrImg.hidden = true;
+        qrFallback.hidden = false;
+      }
+
+      function showQrImage() {
+        qrImg.hidden = false;
+        qrFallback.hidden = true;
+      }
+
+      qrImg.addEventListener('load', function () {
+        if (qrImg.getAttribute('src')) {
+          showQrImage();
+          if (qrImg.getAttribute('data-source') === 'file') {
+            setStatus('QR cargado desde tu dispositivo.');
+          } else {
+            setStatus('Usando ./assets/qr.png.');
+          }
+        }
+      });
+
+      qrImg.addEventListener('error', function () {
+        if (qrImg.getAttribute('src')) {
+          showFallback();
+          setStatus('No se encontró ./assets/qr.png. Elige o arrastra una imagen QR local.');
+        }
+      });
+
+      if (qrImg.complete && qrImg.naturalWidth === 0 && qrImg.getAttribute('src')) {
+        showFallback();
+        setStatus('No se encontró ./assets/qr.png. Elige o arrastra una imagen QR local.');
+      }
+
+      qrImg.setAttribute('data-source', 'local');
+
+      function loadQrFile(file) {
+        if (!file) return;
+        if (!/^image\//.test(file.type)) {
+          setStatus('Ese archivo no es una imagen. Prueba con un PNG o JPG del QR.');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          qrImg.setAttribute('data-source', 'file');
+          showQrImage();
+          qrImg.removeAttribute('hidden');
+          qrFallback.hidden = true;
+          qrImg.src = String(reader.result);
+          setStatus('QR cargado desde tu dispositivo (' + (file.name || 'imagen') + ').');
+        };
+        reader.onerror = function () {
+          setStatus('No se pudo leer la imagen. Inténtalo de nuevo.');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      qrFile.addEventListener('change', function () {
+        if (qrFile.files && qrFile.files[0]) {
+          loadQrFile(qrFile.files[0]);
+        }
+      });
+
+      qrReset.addEventListener('click', function () {
+        qrFile.value = '';
+        qrImg.setAttribute('data-source', 'local');
+        showQrImage();
+        qrImg.src = DEFAULT_QR;
+        setStatus('Usando ./assets/qr.png.');
+      });
+
+      ['dragenter', 'dragover'].forEach(function (type) {
+        qrBox.addEventListener(type, function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          qrBox.classList.add('is-dragover');
+        });
+      });
+
+      ['dragleave', 'dragend'].forEach(function (type) {
+        qrBox.addEventListener(type, function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          qrBox.classList.remove('is-dragover');
+        });
+      });
+
+      qrBox.addEventListener('drop', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        qrBox.classList.remove('is-dragover');
+        var files = event.dataTransfer && event.dataTransfer.files;
+        if (files && files.length) {
+          loadQrFile(files[0]);
+        }
+      });
+
+      window.addEventListener('dragover', function (event) {
+        event.preventDefault();
+      });
+
+      window.addEventListener('drop', function (event) {
+        event.preventDefault();
+      });
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      initUrl();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFBFD">
+  <meta name="description" content="La vuelta al mundo en 80 veranos juntos: nuestro atlas de recuerdos.">
+  <title>La vuelta al mundo en 80 veranos juntos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Pantalla de acceso -->
+  <section id="screen-auth" class="screen screen--auth" hidden aria-labelledby="auth-heading">
+    <div class="auth-card">
+      <p class="eyebrow auth-kicker">Nuestro atlas</p>
+      <h1 id="auth-heading" class="auth-title">La vuelta al mundo en 80 veranos juntos</h1>
+      <p class="auth-lead">Escribe nuestra contraseña para abrir los recuerdos.</p>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <label class="field-label" for="auth-input">Contraseña</label>
+        <div class="password-field">
+          <input id="auth-input" name="password" type="password" autocomplete="current-password" required enterkeyhint="go" placeholder="Escribe la contraseña">
+          <button id="auth-toggle-visibility" class="icon-btn password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </button>
+        </div>
+
+        <label class="checkbox-row" for="auth-remember">
+          <input id="auth-remember" name="remember" type="checkbox" checked>
+          <span>Recordar en este móvil</span>
+        </label>
+
+        <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+        <button id="auth-submit" class="btn btn--primary btn--block" type="submit">Entrar</button>
+        <p id="auth-loading" class="auth-loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Abriendo nuestro atlas…</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Portada de libro fotográfico -->
+  <section id="screen-cover" class="screen screen--cover" aria-labelledby="cover-title">
+    <div class="cover-frame">
+      <p id="cover-kicker" class="eyebrow cover-kicker">2ª Navidad · Euskadi</p>
+
+      <div class="cover-triptych" aria-label="París, Roma y Tenerife">
+        <figure class="cover-photo">
+          <img src="./assets/fotos/paris/cover.webp" alt="París" width="600" height="400" loading="eager" decoding="async">
+        </figure>
+        <figure class="cover-photo cover-photo--main">
+          <img src="./assets/fotos/roma/cover.webp" alt="Roma" width="600" height="400" loading="eager" decoding="async">
+        </figure>
+        <figure class="cover-photo">
+          <img src="./assets/fotos/tenerife/cover.webp" alt="Tenerife" width="600" height="400" loading="eager" decoding="async">
+        </figure>
+      </div>
+
+      <div class="cover-content">
+        <h1 id="cover-title" class="cover-title">La vuelta al mundo en 80 veranos juntos</h1>
+        <p id="cover-subtitle" class="cover-subtitle">Para ti</p>
+        <p id="cover-years" class="cover-years">Casi dos años juntos</p>
+        <span class="cover-rule" aria-hidden="true"></span>
+        <p id="cover-counter" class="cover-counter">Un atlas por escribir</p>
+        <p id="cover-mode-badge" class="badge cover-mode-badge" hidden>Modo vista previa local</p>
+        <button id="cover-open-btn" class="btn btn--primary btn--hero" type="button">Abrir nuestro atlas</button>
+      </div>
+
+      <footer class="cover-footer">
+        <span id="cover-version" class="cover-version"></span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Mapa -->
+  <section id="screen-map" class="screen screen--map" hidden aria-label="Nuestro atlas">
+    <header class="map-header">
+      <div class="map-header__brand">
+        <h2 class="map-title">Nuestro atlas</h2>
+        <p id="map-counter" class="map-counter">0 de 9 destinos</p>
+      </div>
+
+      <div class="map-header__tools">
+        <p id="map-sync-status" class="sync-status" aria-live="polite">
+          <span id="map-sync-dot" class="sync-dot" aria-hidden="true"></span>
+          <span id="map-sync-text" class="sync-text">Guardado</span>
+        </p>
+        <div class="icon-group">
+          <button id="map-refresh-btn" class="icon-btn" type="button" aria-label="Actualizar historias" title="Actualizar">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M20 11a8 8 0 1 0-2.3 6.1M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="map-export-btn" class="icon-btn" type="button" aria-label="Exportar historias" title="Exportar" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="map-lock-btn" class="icon-btn" type="button" aria-label="Bloquear y salir" title="Bloquear" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="map-stage">
+      <div id="map-canvas" class="map-canvas" role="application" aria-label="Mapa de nuestros sitios"></div>
+
+      <div class="map-seg" role="group" aria-label="Vista del mapa">
+        <button id="map-view-world" class="map-seg__btn" type="button" aria-pressed="false">Mundo</button>
+        <button id="map-view-trips" class="map-seg__btn is-active" type="button" aria-pressed="true">Nuestros viajes</button>
+      </div>
+
+      <p id="map-hint" class="map-hint">Toca un destino para abrir su ficha</p>
+
+      <button id="map-recenter-btn" class="map-recenter" type="button" aria-label="Recentrar mapa" title="Recentrar">
+        <svg class="lauburu" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+          <g fill="currentColor">
+            <path d="M16 15.4C12.9 12.1 12.4 7.8 16 4c3.6 3.8 3.1 8.1 0 11.4Z"/>
+            <path d="M16 15.4C12.9 12.1 12.4 7.8 16 4c3.6 3.8 3.1 8.1 0 11.4Z" transform="rotate(90 16 16)"/>
+            <path d="M16 15.4C12.9 12.1 12.4 7.8 16 4c3.6 3.8 3.1 8.1 0 11.4Z" transform="rotate(180 16 16)"/>
+            <path d="M16 15.4C12.9 12.1 12.4 7.8 16 4c3.6 3.8 3.1 8.1 0 11.4Z" transform="rotate(270 16 16)"/>
+            <circle cx="16" cy="16" r="1.9" fill="#FFFFFF"/>
+            <circle cx="16" cy="16" r="1.9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="16" cy="4.2" r="1.3"/>
+            <circle cx="27.8" cy="16" r="1.3"/>
+            <circle cx="16" cy="27.8" r="1.3"/>
+            <circle cx="4.2" cy="16" r="1.3"/>
+          </g>
+        </svg>
+      </button>
+
+      <div id="place-strip" class="place-strip" aria-label="Sitios de nuestro atlas"></div>
+    </div>
+  </section>
+
+  <!-- Ficha de sitio -->
+  <div id="place-sheet-backdrop" class="sheet-backdrop" hidden></div>
+
+  <section id="place-sheet" class="sheet place-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet__top">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <button id="sheet-close-btn" class="icon-btn sheet__close" type="button" aria-label="Cerrar sitio">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet__body">
+      <header class="place-head">
+        <p id="sheet-region" class="eyebrow sheet-region"></p>
+        <h2 id="sheet-title" class="sheet-title"></h2>
+        <div class="place-meta">
+          <p id="sheet-date" class="place-date"></p>
+          <p id="sheet-coords" class="place-coords"></p>
+        </div>
+      </header>
+
+      <section id="sheet-carousel-wrap" class="carousel-wrap" aria-label="Fotos del sitio">
+        <div id="sheet-carousel" class="carousel carousel-stage" tabindex="0" aria-label="Galería de fotos"></div>
+        <button id="sheet-carousel-prev" class="icon-btn carousel-arrow carousel-arrow--prev" type="button" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="sheet-carousel-next" class="icon-btn carousel-arrow carousel-arrow--next" type="button" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="carousel-meta">
+          <span id="sheet-carousel-counter" class="carousel-counter">1 / 3</span>
+          <div id="sheet-carousel-dots" class="carousel-dots" role="group" aria-label="Elegir foto"></div>
+        </div>
+        <div id="sheet-carousel-thumbs" class="carousel-thumbs" role="group" aria-label="Miniaturas de fotos"></div>
+      </section>
+
+      <section id="sheet-memory-section" class="memory-section" aria-labelledby="sheet-memory-heading">
+        <div class="memory-card">
+          <h3 id="sheet-memory-heading" class="memory-heading">Nuestra frase de este sitio</h3>
+          <p id="sheet-memory-text" class="memory-text"></p>
+        </div>
+        <div class="pulse-sep" aria-hidden="true">
+          <svg viewBox="0 0 320 34" preserveAspectRatio="none" focusable="false">
+            <path d="M0 17H64l6-10 7 20 8-24 7 24 6-10h70" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M168 17h152" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stories-section" aria-labelledby="sheet-stories-heading">
+        <div class="stories-head">
+          <h3 id="sheet-stories-heading" class="stories-title">Historias y recuerdos <span id="sheet-stories-count" class="stories-count">(0)</span></h3>
+          <p class="stories-sub"><em>Un recuerdo, una frase, una tontería. Todo vale.</em></p>
+        </div>
+        <div id="sheet-stories-list" class="stories-list"></div>
+        <div id="sheet-stories-empty" class="stories-empty">
+          <p>Aún no hay historias de este sitio.</p>
+          <button id="sheet-add-first-btn" class="btn btn--ghost" type="button">Escribir la primera</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="sheet__footer">
+      <button id="sheet-add-story-btn" class="btn btn--primary btn--block" type="button">Añadir historia</button>
+    </div>
+  </section>
+
+  <!-- Lightbox de fotos -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="lightbox-close-btn" class="icon-btn lightbox__close" type="button" aria-label="Cerrar foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="lightbox-prev-btn" class="icon-btn lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button id="lightbox-next-btn" class="icon-btn lightbox__nav lightbox__nav--next" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" class="carousel-img" alt="">
+      <div id="lightbox-placeholder" class="lightbox__placeholder" hidden>
+        <span>Foto pendiente de añadir</span>
+      </div>
+      <figcaption class="lightbox__meta">
+        <span id="lightbox-counter" class="lightbox__counter">1 / 3</span>
+        <p id="lightbox-caption" class="lightbox__caption"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Compositor de historias -->
+  <section id="composer-sheet" class="composer" hidden role="dialog" aria-modal="true" aria-labelledby="composer-title">
+    <form id="composer-form" class="composer__form" novalidate>
+      <header class="composer__bar">
+        <button id="composer-cancel-btn" class="btn btn--quiet btn--small" type="button">Cancelar</button>
+        <h2 id="composer-title" class="composer__title">Nueva historia</h2>
+        <button id="composer-save-btn" class="btn btn--primary btn--small" type="submit">Guardar</button>
+      </header>
+
+      <div class="composer__body">
+        <fieldset class="composer__field">
+          <legend class="field-label">¿Quién lo escribe?</legend>
+          <div id="composer-authors" class="author-chips">
+            <button class="author-chip author-chip--ella" type="button" data-author="ella" aria-pressed="false">Ella</button>
+            <button class="author-chip author-chip--el" type="button" data-author="el" aria-pressed="false">Él</button>
+            <button class="author-chip author-chip--ambos" type="button" data-author="ambos" aria-pressed="false">Los dos</button>
+          </div>
+        </fieldset>
+
+        <div class="composer__field composer__field--grow">
+          <label class="field-label" for="composer-text">Tu historia</label>
+          <textarea id="composer-text" name="text" maxlength="2000" rows="8" required placeholder="Un recuerdo, una frase, una tontería…"></textarea>
+        </div>
+
+        <div id="composer-error" class="form-error composer__error" role="alert" hidden>
+          <p>No se pudo guardar la historia. Comprueba la conexión e inténtalo otra vez.</p>
+          <button id="composer-retry-btn" class="btn btn--ghost btn--small" type="button">Reintentar</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Confirmación de borrado -->
+  <div id="delete-modal" class="modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal__card">
+      <p id="delete-modal-title" class="modal__title">¿Borrar esta historia? Desaparecerá para los dos.</p>
+      <div class="modal__actions">
+        <button id="delete-cancel-btn" class="btn btn--ghost" type="button">Cancelar</button>
+        <button id="delete-confirm-btn" class="btn btn--danger" type="button">Borrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso breve -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
