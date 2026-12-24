@@ -652,50 +652,60 @@ button:disabled {
   position: relative;
   z-index: 700;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
+  gap: 10px;
   flex-shrink: 0;
+  min-height: calc(56px + var(--safe-top));
   padding:
-    calc(8px + var(--safe-top))
-    calc(12px + var(--safe-right))
-    8px
-    calc(12px + var(--safe-left));
-  border-bottom: 1px solid var(--hairline);
-  background: var(--glass);
+    calc(10px + var(--safe-top))
+    calc(16px + var(--safe-right))
+    10px
+    calc(16px + var(--safe-left));
+  border-bottom: 1px solid rgba(29, 29, 31, 0.06);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .map-header__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
   min-width: 0;
 }
 
 .map-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.14rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .map-counter {
-  margin: 3px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .map-header__tools {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
   margin-left: auto;
 }
 
@@ -703,11 +713,10 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin: 0;
-  max-width: 104px;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 400;
+  margin: 0 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
@@ -733,9 +742,13 @@ button:disabled {
 }
 
 .sync-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sync-text {
+    display: inline;
+  }
 }
 
 .icon-group {
@@ -745,10 +758,25 @@ button:disabled {
 }
 
 .icon-group .icon-btn {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  background: rgba(255, 255, 255, 0.72);
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-color: var(--hairline);
+  background: var(--band);
+  color: var(--ink-soft);
+}
+
+.icon-group .icon-btn:hover {
+  background: #ECECF0;
+  color: var(--ink);
+}
+
+.map-new-trip-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .map-stage {
