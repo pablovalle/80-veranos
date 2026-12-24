@@ -369,7 +369,7 @@ function applyModeUi() {
   const isGist = store.isGistConfigured();
   ui.mapSyncStatus.hidden = !isGist;
   ui.mapRefreshBtn.hidden = !isGist;
-  ui.mapExportBtn.hidden = !isGist;
+  ui.mapExportBtn.hidden = true;
   ui.mapLockBtn.hidden = !store.requiresAuth();
   if (!isGist) setSyncStatus('local', 'Guardado local');
   else setSyncStatus('ok', 'Guardado');
