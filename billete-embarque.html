@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFBFD">
+  <meta name="theme-color" content="#FFFFFF">
   <title>Billete de embarque 80V · La vuelta al mundo en 80 veranos juntos</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,24 +13,23 @@
 
   <style>
     :root {
-      --page: #FAFBFD;
+      --page: #FFFFFF;
       --surface: #FFFFFF;
-      --glass: rgba(255, 255, 255, 0.80);
+      --band: #F5F5F7;
+      --glass: rgba(255, 255, 255, 0.84);
       --ink: #1D1D1F;
       --ink-soft: #6E6E73;
       --ink-muted: #86868B;
       --hairline: rgba(29, 29, 31, 0.08);
       --hairline-strong: rgba(29, 29, 31, 0.14);
-      --rose: #E5789D;
-      --rose-deep: #C44C77;
-      --rose-soft: #FDECF2;
-      --rose-border: rgba(229, 120, 157, 0.28);
-      --sky: #5BA8EB;
-      --sky-deep: #2573BC;
-      --sky-soft: #EAF4FE;
-      --sky-border: rgba(91, 168, 235, 0.30);
-      --lavender: #847DD6;
-      --lavender-soft: #F1EFFD;
+      --rose: #D989A8;
+      --rose-deep: #9C4E6D;
+      --rose-soft: #FDF2F6;
+      --rose-border: rgba(217, 137, 168, 0.28);
+      --sky: #7AB4E6;
+      --sky-deep: #346B9E;
+      --sky-soft: #EFF6FD;
+      --sky-border: rgba(122, 180, 230, 0.30);
       --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -63,9 +62,9 @@
         calc(40px + var(--safe-bottom))
         calc(14px + var(--safe-left));
       background:
-        radial-gradient(58% 48% at 10% 6%, rgba(135, 196, 248, 0.24), rgba(135, 196, 248, 0) 70%),
-        radial-gradient(60% 52% at 92% 92%, rgba(244, 169, 196, 0.24), rgba(244, 169, 196, 0) 72%),
-        var(--page);
+        radial-gradient(56% 46% at 10% 6%, rgba(122, 180, 230, 0.12), rgba(122, 180, 230, 0) 70%),
+        radial-gradient(56% 46% at 90% 8%, rgba(217, 137, 168, 0.12), rgba(217, 137, 168, 0) 72%),
+        #FFFFFF;
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 16px;
@@ -172,7 +171,7 @@
       border-color: var(--sky);
       background: #FFFFFF;
       outline: none;
-      box-shadow: 0 0 0 4px rgba(91, 168, 235, 0.16);
+      box-shadow: 0 0 0 4px rgba(122, 180, 230, 0.16);
     }
 
     .config__actions {
@@ -279,6 +278,7 @@
       right: 0;
       height: 4px;
       background: linear-gradient(90deg, var(--sky), var(--rose));
+      opacity: 0.55;
     }
 
     .ticket__head {
@@ -326,9 +326,9 @@
       width: 76px;
       height: 76px;
       padding: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--rose-border);
       border-radius: 20px;
-      background: linear-gradient(140deg, var(--sky-soft), var(--rose-soft));
+      background: var(--rose-soft);
       box-shadow: 0 8px 20px rgba(29, 29, 31, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
       color: var(--rose-deep);
       font-family: var(--font-display);
@@ -410,9 +410,9 @@
       align-items: center;
       gap: 8px;
       padding: 18px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--sky-border);
       border-radius: 20px;
-      background: linear-gradient(150deg, rgba(234, 244, 254, 0.72), rgba(253, 236, 242, 0.72));
+      background: var(--sky-soft);
       text-align: center;
     }
 
@@ -431,7 +431,7 @@
 
     .qr-box.is-dragover {
       border-color: var(--sky-deep);
-      box-shadow: 0 0 0 4px rgba(91, 168, 235, 0.16);
+      box-shadow: 0 0 0 4px rgba(122, 180, 230, 0.16);
     }
 
     #qr-img {
@@ -602,7 +602,8 @@
       }
 
       .ticket::before {
-        background: linear-gradient(90deg, #5BA8EB, #E5789D) !important;
+        background: linear-gradient(90deg, #7AB4E6, #D989A8) !important;
+        opacity: 0.55;
       }
 
       .ticket *,

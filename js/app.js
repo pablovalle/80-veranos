@@ -610,47 +610,42 @@ function buildPlaceStrip() {
 function createStripCard(place, isNext) {
   const card = document.createElement('button');
   card.type = 'button';
-  card.className = `strip-card${isNext ? ' strip-card--next' : ''}`;
+  const cardClasses = ['strip-card'];
+  if (isNext) cardClasses.push('strip-card--next');
+  if (!isNext && place.isAnnual) cardClasses.push('strip-card--annual');
+  card.className = cardClasses.join(' ');
   card.dataset.placeId = place.id;
 
-  if (!isNext && typeof place.cover === 'string' && place.cover.trim()) {
-    const thumb = document.createElement('img');
-    thumb.className = 'strip-card__thumb';
-    thumb.src = place.cover;
-    thumb.alt = place.name || '';
-    thumb.loading = 'lazy';
-    thumb.decoding = 'async';
-    card.append(thumb);
-  }
+  const dot = el('span', 'strip-card__dot');
+  dot.setAttribute('aria-hidden', 'true');
+  card.append(dot);
 
   const body = el('div', 'strip-card__body');
   body.append(el('strong', 'strip-card__title', place.name));
   const photoCount = getPlacePhotos(place).length;
-  body.append(
-    el(
-      'small',
-      'strip-card__meta',
-      isNext
-        ? 'Destino abierto'
-        : `${place.region || ''} · ${photoCount} fotos`,
-    ),
-  );
-  if (!isNext && place.shortTag) {
-    body.append(
-      el(
-        'span',
-        place.isAnnual
-          ? 'strip-card__tag strip-card__tag--annual'
-          : 'strip-card__tag',
-        place.shortTag,
-      ),
-    );
+  const row = el('div', 'strip-card__row');
+  if (isNext) {
+    row.append(el('small', 'strip-card__meta', 'Destino abierto'));
+  } else {
+    if (place.region) {
+      row.append(el('small', 'strip-card__region', place.region));
+    }
+    if (place.shortTag) {
+      row.append(
+        el(
+          'span',
+          place.isAnnual
+            ? 'strip-card__tag strip-card__tag--annual'
+            : 'strip-card__tag',
+          place.shortTag,
+        ),
+      );
+    }
+    row.append(el('small', 'strip-card__count', `${photoCount} fotos`));
   }
+  body.append(row);
   card.append(body);
 
-  if (isNext) {
-    card.append(el('span', 'strip-card__hint', 'Por elegir juntos'));
-  }
   card.addEventListener('click', () => selectPlace(place.id));
   state.stripCardsById.set(place.id, card);
   return card;
